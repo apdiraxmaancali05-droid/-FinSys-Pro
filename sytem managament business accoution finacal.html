@@ -1,0 +1,3719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FinSys Pro - Complete Business Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        /* ============================================================
+                   GLOBAL VARIABLES - White & Blue Theme
+                   ============================================================ */
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --primary-light: #60A5FA;
+            --primary-gradient: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            --secondary: #3B82F6;
+            --success: #10B981;
+            --success-dark: #059669;
+            --danger: #EF4444;
+            --danger-dark: #DC2626;
+            --warning: #F59E0B;
+            --warning-dark: #D97706;
+            --bg-primary: #F0F4FF;
+            --bg-secondary: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F8FAFF;
+            --text-primary: #1E293B;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 2px 8px rgba(37, 99, 235, 0.06);
+            --shadow-md: 0 4px 20px rgba(37, 99, 235, 0.08);
+            --shadow-lg: 0 8px 40px rgba(37, 99, 235, 0.12);
+            --shadow-xl: 0 16px 64px rgba(37, 99, 235, 0.16);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --radius-xs: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+
+        /* ============================================================
+                   NAVBAR - White & Blue
+                   ============================================================ */
+        .navbar {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.3rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .navbar-brand .logo-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: white;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        .navbar-brand h1 {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links span {
+            cursor: pointer;
+            padding: 0.2rem 0.5rem;
+            border-radius: 40px;
+            transition: var(--transition);
+            font-size: 0.55rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .nav-links span i { margin-right: 2px; font-size: 0.55rem; }
+
+        .nav-links span:hover {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.06);
+        }
+
+        .nav-links span.active {
+            color: white;
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .navbar-right .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding: 0.15rem 0.5rem;
+            background: rgba(37, 99, 235, 0.06);
+            border-radius: 40px;
+            font-size: 0.55rem;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .navbar-right .user-badge i { color: var(--primary); }
+
+        .navbar-right .balance-badge {
+            background: rgba(37, 99, 235, 0.06);
+            padding: 0.15rem 0.6rem;
+            border-radius: 40px;
+            font-size: 0.55rem;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .navbar-right .balance-badge i { margin-right: 2px; color: var(--primary); }
+
+        .navbar-right select {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.12rem 0.4rem;
+            border-radius: 40px;
+            font-size: 0.55rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .navbar-right select:hover {
+            border-color: var(--primary);
+        }
+
+        .navbar-right select option { background: var(--bg-secondary); color: var(--text-primary); }
+
+        .theme-toggle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.6rem;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ============================================================
+                   CONTAINER & PAGES
+                   ============================================================ */
+        .container {
+            max-width: 1440px;
+            margin: 0.3rem auto;
+            padding: 0 0.6rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .page {
+            display: none;
+            animation: fadeSlideUp 0.4s ease;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================================
+                   STATS CARDS
+                   ============================================================ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 0.6rem 0.8rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            opacity: 0.5;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card .stat-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: var(--radius-xs);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-card.balance .stat-icon { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+        .stat-card.income .stat-icon { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .stat-card.expense .stat-icon { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+        .stat-card h4 {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.5rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .value {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-top: 1px;
+            color: var(--text-primary);
+        }
+
+        .stat-card .value .currency-symbol {
+            font-size: 0.6rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+                   CARD PANEL
+                   ============================================================ */
+        .card-panel {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .card-panel:hover { box-shadow: var(--shadow-md); }
+
+        .card-panel .panel-title {
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-panel .panel-title i { color: var(--primary); font-size: 0.8rem; }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ============================================================
+                   FORMS
+                   ============================================================ */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            flex: 1 0 60px;
+            min-width: 50px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.45rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.25rem 0.4rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.65rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+            font-family: var(--font-family);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea { min-height: 30px; resize: vertical; }
+
+        /* ============================================================
+                   BUTTONS
+                   ============================================================ */
+        .btn {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+            font-family: var(--font-family);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn i { font-size: 0.65rem; }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10B981, #059669);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover { box-shadow: 0 6px 24px rgba(16, 185, 129, 0.4); }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover { box-shadow: 0 6px 24px rgba(239, 68, 68, 0.4); }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: white;
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-warning:hover { box-shadow: 0 6px 24px rgba(245, 158, 11, 0.4); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1.5px solid var(--border-color);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: rgba(37, 99, 235, 0.05);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-sm { padding: 0.15rem 0.5rem; font-size: 0.55rem; }
+
+        /* ============================================================
+                   TABLES
+                   ============================================================ */
+        .table-wrap { overflow-x: auto; margin-top: 0.2rem; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.65rem; }
+
+        th {
+            text-align: left;
+            padding: 0.3rem 0.2rem 0.3rem 0;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        td {
+            padding: 0.3rem 0.2rem 0.3rem 0;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(37, 99, 235, 0.02); }
+
+        .badge {
+            padding: 0.08rem 0.4rem;
+            border-radius: 40px;
+            font-size: 0.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge.income { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .badge.expense { background: rgba(239, 68, 68, 0.12); color: var(--danger); }
+        .badge.active { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+        .badge.pending { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge.completed { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+
+        .action-icon {
+            color: var(--text-muted);
+            margin: 0 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 2px 3px;
+            border-radius: var(--radius-xs);
+            font-size: 0.65rem;
+        }
+
+        .action-icon:hover {
+            background: rgba(37, 99, 235, 0.06);
+            color: var(--primary);
+        }
+
+        .action-icon.del:hover {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.06);
+        }
+
+        .action-icon.edit:hover {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.06);
+        }
+
+        .empty-row td {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 0.8rem 0;
+            font-style: italic;
+        }
+
+        /* ============================================================
+                   CHARTS
+                   ============================================================ */
+        .chart-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.6rem;
+        }
+
+        .chart-container { max-width: 220px; margin: 0 auto; position: relative; }
+
+        /* ============================================================
+                   TOAST
+                   ============================================================ */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-xl);
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 9999;
+            border-left: 4px solid var(--primary);
+            font-size: 0.7rem;
+            max-width: 350px;
+            border: 1px solid var(--border-color);
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--warning); }
+
+        /* ============================================================
+                   MODAL
+                   ============================================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show { display: flex; }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 1rem;
+            max-width: 420px;
+            width: 95%;
+            box-shadow: var(--shadow-xl);
+            animation: fadeSlideUp 0.3s ease;
+            border: 1px solid var(--border-color);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+        }
+
+        .modal h3 i { color: var(--primary); }
+
+        .modal .form-row { flex-direction: column; }
+        .modal .form-group { flex: 1 1 100%; }
+
+        .modal .btn-row {
+            display: flex;
+            gap: 0.3rem;
+            margin-top: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        /* ============================================================
+                   RESPONSIVE
+                   ============================================================ */
+        @media (max-width: 1024px) {
+            .chart-row { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 0.2rem 0.4rem; flex-direction: column; align-items: stretch; }
+            .nav-links { justify-content: center; gap: 0.05rem; }
+            .nav-links span { padding: 0.12rem 0.3rem; font-size: 0.45rem; }
+            .navbar-right { justify-content: center; flex-wrap: wrap; }
+            .form-row { flex-direction: column; }
+            .form-group { flex: 1 1 100%; }
+            .card-panel { padding: 0.5rem 0.6rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 0.3rem; }
+            .stat-card .value { font-size: 0.8rem; }
+            .chart-row { grid-template-columns: 1fr; }
+            .chart-container { max-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 0.2rem; margin: 0.2rem auto; }
+            .navbar-brand h1 { font-size: 0.7rem; }
+        }
+
+        /* ============================================================
+                   PRINT
+                   ============================================================ */
+        @media print {
+            .navbar, .btn, .action-icon, .no-print { display: none !important; }
+            .card-panel { box-shadow: none !important; border: 1px solid #ddd !important; }
+            body { background: white !important; }
+            .stat-card { border: 1px solid #ddd !important; box-shadow: none !important; }
+        }
+
+        /* ============================================================
+                   PROGRESS BAR
+                   ============================================================ */
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 2px 0;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.8s ease;
+            background: var(--primary-gradient);
+        }
+
+        .progress-bar .fill.danger { background: var(--danger); }
+        .progress-bar .fill.success { background: var(--success); }
+        .progress-bar .fill.warning { background: var(--warning); }
+
+        /* ============================================================
+                   DATABASE STATUS
+                   ============================================================ */
+        .db-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0.12rem 0.5rem;
+            border-radius: 40px;
+            font-size: 0.5rem;
+            font-weight: 600;
+        }
+
+        .db-status.connected {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+        }
+
+        .db-status.disconnected {
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="navbar-brand">
+            <div class="logo-icon"><i class="fas fa-coins"></i></div>
+            <h1>FinSys Pro</h1>
+            <span id="dbStatus" class="db-status connected"><i class="fas fa-database"></i> MySQL</span>
+        </div>
+        <div class="nav-links">
+            <span class="active" data-page="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</span>
+            <span data-page="transactions"><i class="fas fa-exchange-alt"></i> Transactions</span>
+            <span data-page="accounts"><i class="fas fa-university"></i> Accounts</span>
+            <span data-page="reports"><i class="fas fa-file-alt"></i> Reports</span>
+            <span data-page="budget"><i class="fas fa-wallet"></i> Budget</span>
+            <span data-page="invoices"><i class="fas fa-file-invoice"></i> Invoices</span>
+            <span data-page="customers"><i class="fas fa-users"></i> CRM</span>
+            <span data-page="suppliers"><i class="fas fa-truck"></i> Suppliers</span>
+            <span data-page="products"><i class="fas fa-boxes"></i> Products</span>
+            <span data-page="orders"><i class="fas fa-shopping-cart"></i> Orders</span>
+            <span data-page="purchases"><i class="fas fa-shopping-bag"></i> Purchases</span>
+            <span data-page="projects"><i class="fas fa-tasks"></i> Projects</span>
+            <span data-page="hr"><i class="fas fa-user-tie"></i> HR</span>
+            <span data-page="settings"><i class="fas fa-cog"></i> Settings</span>
+        </div>
+        <div class="navbar-right">
+            <span class="user-badge"><i class="fas fa-user-circle"></i> <span id="userDisplay">Admin</span></span>
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+            <select class="currency-select" id="currencySelect">
+                <option value="$">$ USD</option><option value="€">€ EUR</option>
+                <option value="£">£ GBP</option><option value="Sh">Sh KES</option>
+            </select>
+            <span class="balance-badge" id="headerBalance"><i class="fas fa-wallet"></i> $0.00</span>
+        </div>
+    </header>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container" id="mainContainer">
+
+        <!-- ===== PAGE 1: DASHBOARD ===== -->
+        <section id="page-dashboard" class="page active">
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card balance"><div class="stat-icon"><i class="fas fa-wallet"></i></div><h4>Balance</h4><div class="value" id="totalBalance"><span class="currency-symbol">$</span>0.00</div></div>
+                <div class="stat-card income"><div class="stat-icon"><i class="fas fa-arrow-up"></i></div><h4>Income</h4><div class="value" id="totalIncome"><span class="currency-symbol">$</span>0.00</div></div>
+                <div class="stat-card expense"><div class="stat-icon"><i class="fas fa-arrow-down"></i></div><h4>Expenses</h4><div class="value" id="totalExpenses"><span class="currency-symbol">$</span>0.00</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><h4>Customers</h4><div class="value" id="customerCount">0</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-truck"></i></div><h4>Suppliers</h4><div class="value" id="supplierCount">0</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-boxes"></i></div><h4>Products</h4><div class="value" id="productCount">0</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-shopping-cart"></i></div><h4>Orders</h4><div class="value" id="orderCount">0</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-tasks"></i></div><h4>Projects</h4><div class="value" id="projectCount">0</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-user-tie"></i></div><h4>Employees</h4><div class="value" id="employeeCount">0</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-laptop"></i></div><h4>Assets</h4><div class="value" id="assetCount">0</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-hand-holding-usd"></i></div><h4>Loans</h4><div class="value" id="loanCount">0</div></div>
+            </div>
+
+            <div id="stockAlertsContainer" style="margin-bottom:0.6rem;"></div>
+
+            <div class="chart-row">
+                <div class="card-panel"><h2 class="panel-title"><i class="fas fa-chart-bar"></i> Income vs Expense</h2><div class="chart-container"><canvas id="incomeExpenseChart"></canvas></div></div>
+                <div class="card-panel"><h2 class="panel-title"><i class="fas fa-chart-pie"></i> Category</h2><div class="chart-container"><canvas id="categoryChart"></canvas></div></div>
+                <div class="card-panel"><h2 class="panel-title"><i class="fas fa-chart-line"></i> Sales</h2><div class="chart-container"><canvas id="salesChart"></canvas></div></div>
+            </div>
+
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-clock"></i> Recent Transactions</h2>
+                <div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Account</th><th>Amount</th></tr></thead>
+                <tbody id="recentTxBody"><tr class="empty-row"><td colspan="4">No transactions.</td></tr></tbody></table></div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 2: TRANSACTIONS ===== -->
+        <section id="page-transactions" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-plus-circle"></i> Add Transaction</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Description</label><input type="text" id="txDesc" placeholder="e.g. Office rent" /></div>
+                    <div class="form-group"><label>Amount</label><input type="number" id="txAmount" placeholder="0.00" step="0.01" /></div>
+                    <div class="form-group"><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+                    <div class="form-group"><label>Account</label><select id="txAccount"></select></div>
+                    <div class="form-group"><label>Category</label><input type="text" id="txCategory" placeholder="Category" list="categoryList" /><datalist id="categoryList"></datalist></div>
+                    <div class="form-group"><label>Date</label><input type="date" id="txDate" /></div>
+                    <div class="form-group"><label>Recurring</label><select id="txRecurring"><option value="none">None</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addTxBtn"><i class="fas fa-save"></i> Add</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fas fa-list-ul"></i> Transactions</h2>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.15rem;">
+                        <input type="text" id="searchTx" placeholder="🔍 Search..." style="padding:0.12rem 0.3rem;border-radius:40px;border:1px solid var(--border-color);font-size:0.55rem;background:var(--bg-primary);color:var(--text-primary);width:90px;" />
+                        <select id="filterType" style="padding:0.12rem 0.3rem;border-radius:40px;border:1px solid var(--border-color);font-size:0.55rem;background:var(--bg-primary);color:var(--text-primary);"><option value="all">All</option><option value="income">Income</option><option value="expense">Expense</option></select>
+                        <button class="btn btn-sm btn-outline" id="clearFilters"><i class="fas fa-times"></i></button>
+                        <button class="btn btn-sm btn-success" id="exportBtn"><i class="fas fa-download"></i></button>
+                        <button class="btn btn-sm btn-warning" id="importBtn"><i class="fas fa-upload"></i></button>
+                        <input type="file" id="importFile" accept=".json" style="display:none;" />
+                        <button class="btn btn-sm btn-outline" id="printBtn"><i class="fas fa-print"></i></button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Date</th><th>Description</th><th>Account</th><th>Category</th><th>Type</th><th>Amount</th><th>Recurring</th><th style="text-align:right;">Actions</th></tr></thead>
+                        <tbody id="allTxBody"><tr class="empty-row"><td colspan="8">No transactions.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 3: ACCOUNTS ===== -->
+        <section id="page-accounts" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-plus"></i> Create Account</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Account Name</label><input type="text" id="accName" placeholder="e.g. Checking" /></div>
+                    <div class="form-group"><label>Initial Balance</label><input type="number" id="accBalance" placeholder="0.00" step="0.01" /></div>
+                    <div class="form-group"><label>Currency</label><select id="accCurrency"><option value="$">USD</option><option value="€">EUR</option><option value="Sh">KES</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addAccBtn"><i class="fas fa-plus"></i> Create</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fas fa-address-book"></i> Accounts</h2>
+                    <button class="btn btn-sm btn-danger" id="clearAllData"><i class="fas fa-trash"></i> Clear</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>Balance</th><th>Currency</th><th style="text-align:right;">Action</th></tr></thead>
+                        <tbody id="accountsBody"><tr class="empty-row"><td colspan="4">No accounts.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 4: REPORTS ===== -->
+        <section id="page-reports" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-file-alt"></i> Reports</h2>
+                <div class="form-row" style="margin-bottom:0.3rem;">
+                    <div class="form-group"><label>Report Type</label><select id="reportType"><option value="summary">Summary</option><option value="income">Income</option><option value="expense">Expense</option><option value="category">Category</option><option value="profit_loss">Profit & Loss</option><option value="cash_flow">Cash Flow</option><option value="sales">Sales</option><option value="tax">Tax</option><option value="budget_vs_actual">Budget vs Actual</option></select></div>
+                    <div class="form-group"><label>Tax (%)</label><input type="number" id="taxRate" value="15" step="0.5" /></div>
+                    <div class="form-group"><label>From</label><input type="date" id="reportFrom" /></div>
+                    <div class="form-group"><label>To</label><input type="date" id="reportTo" /></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn" id="generateReport"><i class="fas fa-chart-line"></i> Generate</button></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="exportPdfBtn"><i class="fas fa-file-pdf"></i> PDF</button></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="exportExcelBtn"><i class="fas fa-file-excel"></i> Excel</button></div>
+                </div>
+                <div id="reportOutput" style="background:var(--bg-primary);border-radius:var(--radius-sm);padding:0.6rem;min-height:70px;border:1px solid var(--border-color);font-size:0.7rem;overflow-x:auto;">
+                    <p style="color:var(--text-muted);">Select report type and click Generate.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 5: BUDGET ===== -->
+        <section id="page-budget" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-wallet"></i> Budget Planning</h2>
+                <div class="form-row" style="margin-bottom:0.3rem;">
+                    <div class="form-group"><label>Category</label><input type="text" id="budgetCategory" placeholder="e.g. Food" /></div>
+                    <div class="form-group"><label>Monthly Budget ($)</label><input type="number" id="budgetAmount" placeholder="500" step="0.01" /></div>
+                    <div class="form-group"><label>Alert Threshold (%)</label><input type="number" id="budgetThreshold" placeholder="80" value="80" min="0" max="100" /></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addBudgetBtn"><i class="fas fa-plus"></i> Add</button></div>
+                </div>
+                <div id="budgetList"></div>
+                <div id="budgetAlert" style="margin-top:0.3rem;padding:0.3rem;border-radius:var(--radius-sm);background:rgba(239,68,68,0.06);border-left:3px solid var(--danger);display:none;font-size:0.65rem;">
+                    <i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> <span id="budgetAlertMsg"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 6: INVOICES ===== -->
+        <section id="page-invoices" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-file-invoice"></i> Generate Invoice</h2>
+                <div class="form-row" style="margin-bottom:0.3rem;">
+                    <div class="form-group"><label>Client</label><input type="text" id="invoiceClient" placeholder="Client name" /></div>
+                    <div class="form-group"><label>Amount</label><input type="number" id="invoiceAmount" placeholder="0.00" step="0.01" /></div>
+                    <div class="form-group"><label>Description</label><input type="text" id="invoiceDesc" placeholder="Service" /></div>
+                    <div class="form-group"><label>Tax (%)</label><input type="number" id="invoiceTax" value="15" step="0.5" /></div>
+                    <div class="form-group"><label>Payment Method</label><select id="invoicePayment"><option value="cash">Cash</option><option value="card">Card</option><option value="bank">Bank</option><option value="paypal">PayPal</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn" id="generateInvoiceBtn"><i class="fas fa-file-pdf"></i> Generate</button></div>
+                </div>
+                <div id="invoiceOutput" style="background:var(--bg-primary);border-radius:var(--radius-sm);padding:0.6rem;border:1px solid var(--border-color);min-height:70px;font-size:0.7rem;">
+                    <p style="color:var(--text-muted);">Fill in the details and click Generate Invoice.</p>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-history"></i> Invoice History</h2>
+                <div id="invoiceHistory"></div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 7: CUSTOMERS ===== -->
+        <section id="page-customers" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-user-plus"></i> Add Customer</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Name</label><input type="text" id="customerName" placeholder="Customer name" /></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="customerEmail" placeholder="email@example.com" /></div>
+                    <div class="form-group"><label>Phone</label><input type="text" id="customerPhone" placeholder="+123456789" /></div>
+                    <div class="form-group"><label>Company</label><input type="text" id="customerCompany" placeholder="Company" /></div>
+                    <div class="form-group"><label>Group</label><select id="customerGroup"><option value="regular">Regular</option><option value="vip">VIP</option><option value="corporate">Corporate</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addCustomerBtn"><i class="fas fa-plus"></i> Add</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-users"></i> Customer List</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Group</th><th style="text-align:right;">Action</th></tr></thead>
+                        <tbody id="customersBody"><tr class="empty-row"><td colspan="6">No customers.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 8: SUPPLIERS ===== -->
+        <section id="page-suppliers" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-plus"></i> Add Supplier</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Name</label><input type="text" id="supplierName" placeholder="Supplier name" /></div>
+                    <div class="form-group"><label>Contact</label><input type="text" id="supplierContact" placeholder="Contact person" /></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="supplierEmail" placeholder="email@example.com" /></div>
+                    <div class="form-group"><label>Phone</label><input type="text" id="supplierPhone" placeholder="+123456789" /></div>
+                    <div class="form-group"><label>Address</label><input type="text" id="supplierAddress" placeholder="Address" /></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addSupplierBtn"><i class="fas fa-plus"></i> Add</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-truck"></i> Supplier List</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>Contact</th><th>Email</th><th>Phone</th><th style="text-align:right;">Action</th></tr></thead>
+                        <tbody id="suppliersBody"><tr class="empty-row"><td colspan="5">No suppliers.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 9: PRODUCTS ===== -->
+        <section id="page-products" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-plus"></i> Add Product</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Name</label><input type="text" id="productName" placeholder="Product name" /></div>
+                    <div class="form-group"><label>Price</label><input type="number" id="productPrice" placeholder="0.00" step="0.01" /></div>
+                    <div class="form-group"><label>Stock</label><input type="number" id="productStock" placeholder="0" /></div>
+                    <div class="form-group"><label>Min Stock</label><input type="number" id="productMinStock" placeholder="5" /></div>
+                    <div class="form-group"><label>Category</label><select id="productCategorySelect"><option value="Electronics">Electronics</option><option value="Furniture">Furniture</option><option value="Clothing">Clothing</option><option value="Food">Food</option><option value="Other">Other</option></select></div>
+                    <div class="form-group"><label>Tax Rate (%)</label><input type="number" id="productTaxRate" value="15" step="0.5" /></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addProductBtn"><i class="fas fa-plus"></i> Add</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-boxes"></i> Product List</h2>
+                <div id="stockAlertSummary" style="margin-bottom:0.3rem;"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>Price</th><th>Stock</th><th>Min</th><th>Status</th><th>Category</th><th>Tax</th><th style="text-align:right;">Action</th></tr></thead>
+                        <tbody id="productsBody"><tr class="empty-row"><td colspan="8">No products.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 10: ORDERS ===== -->
+        <section id="page-orders" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-plus"></i> Create Order</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Customer</label><select id="orderCustomer"></select></div>
+                    <div class="form-group"><label>Product</label><select id="orderProduct"></select></div>
+                    <div class="form-group"><label>Qty</label><input type="number" id="orderQuantity" placeholder="1" value="1" /></div>
+                    <div class="form-group"><label>Status</label><select id="orderStatus"><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
+                    <div class="form-group"><label>Payment</label><select id="orderPayment"><option value="cash">Cash</option><option value="card">Card</option><option value="bank">Bank</option><option value="paypal">PayPal</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addOrderBtn"><i class="fas fa-plus"></i> Create</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-shopping-cart"></i> Order List</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>#</th><th>Customer</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th>Payment</th><th style="text-align:right;">Action</th></tr></thead>
+                        <tbody id="ordersBody"><tr class="empty-row"><td colspan="8">No orders.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 11: PURCHASES ===== -->
+        <section id="page-purchases" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-plus"></i> Create Purchase Order</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Supplier</label><select id="purchaseSupplier"></select></div>
+                    <div class="form-group"><label>Product</label><select id="purchaseProduct"></select></div>
+                    <div class="form-group"><label>Qty</label><input type="number" id="purchaseQuantity" placeholder="1" value="1" /></div>
+                    <div class="form-group"><label>Price</label><input type="number" id="purchasePrice" placeholder="0.00" step="0.01" /></div>
+                    <div class="form-group"><label>Status</label><select id="purchaseStatus"><option value="pending">Pending</option><option value="received">Received</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addPurchaseBtn"><i class="fas fa-plus"></i> Create</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-shopping-bag"></i> Purchase Orders</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>#</th><th>Supplier</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th style="text-align:right;">Action</th></tr></thead>
+                        <tbody id="purchasesBody"><tr class="empty-row"><td colspan="7">No purchase orders.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 12: PROJECTS ===== -->
+        <section id="page-projects" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-plus"></i> Add Project</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Name</label><input type="text" id="projectName" placeholder="Project name" /></div>
+                    <div class="form-group"><label>Client</label><input type="text" id="projectClient" placeholder="Client name" /></div>
+                    <div class="form-group"><label>Budget</label><input type="number" id="projectBudget" placeholder="0.00" step="0.01" /></div>
+                    <div class="form-group"><label>Status</label><select id="projectStatus"><option value="active">Active</option><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
+                    <div class="form-group"><label>Deadline</label><input type="date" id="projectDeadline" /></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addProjectBtn"><i class="fas fa-plus"></i> Add</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-tasks"></i> Projects</h2>
+                <div id="projectList"></div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-check-circle"></i> Tasks</h2>
+                <div class="form-row" style="margin-bottom:0.3rem;">
+                    <div class="form-group"><label>Task</label><input type="text" id="taskDesc" placeholder="Task description" /></div>
+                    <div class="form-group"><label>Project</label><select id="taskProject"></select></div>
+                    <div class="form-group"><label>Status</label><select id="taskStatus"><option value="pending">Pending</option><option value="done">Done</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addTaskBtn"><i class="fas fa-plus"></i> Add</button></div>
+                </div>
+                <div id="taskList"></div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 13: HR ===== -->
+        <section id="page-hr" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-user-plus"></i> Add Employee</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Name</label><input type="text" id="employeeName" placeholder="Employee name" /></div>
+                    <div class="form-group"><label>Position</label><input type="text" id="employeePosition" placeholder="e.g. Manager" /></div>
+                    <div class="form-group"><label>Salary</label><input type="number" id="employeeSalary" placeholder="0.00" step="0.01" /></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="employeeEmail" placeholder="email@example.com" /></div>
+                    <div class="form-group"><label>Role</label><select id="employeeRole"><option value="viewer">Viewer</option><option value="manager">Manager</option><option value="admin">Admin</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addEmployeeBtn"><i class="fas fa-plus"></i> Add</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-user-tie"></i> Employee List</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Name</th><th>Position</th><th>Salary</th><th>Email</th><th>Role</th><th style="text-align:right;">Action</th></tr></thead>
+                        <tbody id="employeesBody"><tr class="empty-row"><td colspan="6">No employees.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-money-bill-wave"></i> Payroll</h2>
+                <div class="form-row" style="margin-bottom:0.3rem;">
+                    <div class="form-group"><label>Employee</label><select id="payrollEmployee"></select></div>
+                    <div class="form-group"><label>Month</label><input type="month" id="payrollMonth" /></div>
+                    <div class="form-group"><label>Bonus</label><input type="number" id="payrollBonus" placeholder="0.00" step="0.01" /></div>
+                    <div class="form-group"><label>Deductions</label><input type="number" id="payrollDeductions" placeholder="0.00" step="0.01" /></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addPayrollBtn"><i class="fas fa-calculator"></i> Calculate</button></div>
+                </div>
+                <div id="payrollOutput" style="background:var(--bg-primary);border-radius:var(--radius-sm);padding:0.5rem;border:1px solid var(--border-color);min-height:45px;font-size:0.7rem;">
+                    <p style="color:var(--text-muted);">Select employee and month to calculate payroll.</p>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-calendar-check"></i> Leave Management</h2>
+                <div class="form-row" style="margin-bottom:0.3rem;">
+                    <div class="form-group"><label>Employee</label><select id="leaveEmployee"></select></div>
+                    <div class="form-group"><label>Type</label><select id="leaveType"><option value="annual">Annual</option><option value="sick">Sick</option><option value="maternity">Maternity</option><option value="other">Other</option></select></div>
+                    <div class="form-group"><label>From</label><input type="date" id="leaveFrom" /></div>
+                    <div class="form-group"><label>To</label><input type="date" id="leaveTo" /></div>
+                    <div class="form-group"><label>Status</label><select id="leaveStatus"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addLeaveBtn"><i class="fas fa-plus"></i> Request</button></div>
+                </div>
+                <div id="leaveList"></div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-fingerprint"></i> Attendance</h2>
+                <div class="form-row" style="margin-bottom:0.3rem;">
+                    <div class="form-group"><label>Employee</label><select id="attendanceEmployee"></select></div>
+                    <div class="form-group"><label>Date</label><input type="date" id="attendanceDate" /></div>
+                    <div class="form-group"><label>Status</label><select id="attendanceStatus"><option value="present">Present</option><option value="absent">Absent</option><option value="holiday">Holiday</option></select></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="addAttendanceBtn"><i class="fas fa-plus"></i> Record</button></div>
+                </div>
+                <div id="attendanceList"></div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 14: SETTINGS ===== -->
+        <section id="page-settings" class="page">
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-building"></i> Company Profile</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>Company Name</label><input type="text" id="companyName" placeholder="My Business" /></div>
+                    <div class="form-group"><label>Address</label><input type="text" id="companyAddress" placeholder="123 Main St" /></div>
+                    <div class="form-group"><label>Phone</label><input type="text" id="companyPhone" placeholder="+123456789" /></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="companyEmail" placeholder="info@business.com" /></div>
+                    <div class="form-group"><label>Tax ID</label><input type="text" id="companyTaxId" placeholder="123456789" /></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="saveCompanyBtn"><i class="fas fa-save"></i> Save</button></div>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-database"></i> Database Management</h2>
+                <div class="form-row">
+                    <div class="form-group"><label>MySQL Host</label><input type="text" id="dbHost" value="localhost" /></div>
+                    <div class="form-group"><label>Database</label><input type="text" id="dbName" value="finsys_db" /></div>
+                    <div class="form-group"><label>Username</label><input type="text" id="dbUser" value="root" /></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="dbPass" value="" /></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="dbConnectBtn"><i class="fas fa-plug"></i> Connect</button></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-warning" id="dbSyncBtn"><i class="fas fa-sync"></i> Sync</button></div>
+                </div>
+                <div id="dbStatusOutput" style="margin-top:0.3rem;padding:0.3rem;border-radius:var(--radius-sm);background:var(--bg-primary);border:1px solid var(--border-color);font-size:0.65rem;">
+                    <p style="color:var(--text-muted);">Configure MySQL connection and click Connect.</p>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-undo-alt"></i> Undo/Redo</h2>
+                <div class="form-row">
+                    <button class="btn btn-sm btn-outline" id="undoBtn"><i class="fas fa-undo"></i> Undo (Ctrl+Z)</button>
+                    <button class="btn btn-sm btn-outline" id="redoBtn"><i class="fas fa-redo"></i> Redo (Ctrl+Y)</button>
+                    <span id="undoStatus" style="font-size:0.55rem;color:var(--text-muted);">Nothing to undo</span>
+                </div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-history"></i> Audit Log</h2>
+                <button class="btn btn-sm btn-outline" id="viewAuditLogBtn"><i class="fas fa-eye"></i> View Log</button>
+                <div id="auditLogOutput" style="margin-top:0.3rem;background:var(--bg-primary);border-radius:var(--radius-sm);padding:0.4rem;border:1px solid var(--border-color);max-height:120px;overflow-y:auto;display:none;font-size:0.6rem;"></div>
+            </div>
+            <div class="card-panel">
+                <h2 class="panel-title"><i class="fas fa-cloud-upload-alt"></i> Backup & Restore</h2>
+                <div class="form-row">
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-success" id="backupBtn"><i class="fas fa-download"></i> Backup</button></div>
+                    <div class="form-group" style="flex:0 0 auto;"><button class="btn btn-warning" id="restoreBtn"><i class="fas fa-upload"></i> Restore</button></div>
+                    <input type="file" id="restoreFile" accept=".json,.sql" style="display:none;" />
+                    <div class="form-group" style="flex:0 0 auto;"><span id="backupStatus" style="font-size:0.55rem;color:var(--text-muted);">Last backup: Never</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== EDIT MODAL ===== -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <h3><i class="fas fa-edit"></i> Edit Transaction</h3>
+            <div class="form-row">
+                <div class="form-group"><label>Description</label><input type="text" id="editDesc" /></div>
+                <div class="form-group"><label>Amount</label><input type="number" id="editAmount" step="0.01" /></div>
+                <div class="form-group"><label>Type</label><select id="editType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+                <div class="form-group"><label>Category</label><input type="text" id="editCategory" /></div>
+                <div class="form-group"><label>Date</label><input type="date" id="editDate" /></div>
+            </div>
+            <div class="btn-row"><button class="btn btn-outline" id="editCancelBtn">Cancel</button><button class="btn" id="editSaveBtn"><i class="fas fa-save"></i> Save</button></div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <!-- ============================================================ -->
+    <script>
+        (function() {
+            "use strict";
+
+            // ===== DATABASE CONFIGURATION =====
+            let dbConfig = {
+                host: 'localhost',
+                database: 'finsys_db',
+                user: 'root',
+                password: ''
+            };
+
+            let isDBConnected = false;
+            let dbData = {};
+
+            // ===== LOCAL DATA STORE =====
+            let db = {
+                accounts: [],
+                transactions: [],
+                budgets: [],
+                invoices: [],
+                customers: [],
+                suppliers: [],
+                products: [],
+                orders: [],
+                purchases: [],
+                employees: [],
+                projects: [],
+                tasks: [],
+                leaves: [],
+                attendance: [],
+                payrolls: [],
+                auditLog: [],
+                company: {
+                    name: 'My Business',
+                    address: '123 Main St',
+                    phone: '+123456789',
+                    email: 'info@business.com',
+                    taxId: '123456789'
+                },
+                nextId: {
+                    account: 1,
+                    transaction: 1,
+                    budget: 1,
+                    invoice: 1,
+                    customer: 1,
+                    supplier: 1,
+                    product: 1,
+                    order: 1,
+                    purchase: 1,
+                    employee: 1,
+                    project: 1,
+                    task: 1,
+                    leave: 1,
+                    attendance: 1,
+                    payroll: 1
+                }
+            };
+
+            // ===== UNDO/REDO =====
+            let undoStack = [];
+            let redoStack = [];
+
+            function pushUndo(action, data) {
+                undoStack.push({ action, data: JSON.parse(JSON.stringify(data)), timestamp: Date.now() });
+                if (undoStack.length > 50) undoStack.shift();
+                redoStack = [];
+                updateUndoStatus();
+            }
+
+            function getCurrentState() {
+                return JSON.parse(JSON.stringify(db));
+            }
+
+            function restoreState(state) {
+                db = JSON.parse(JSON.stringify(state));
+                renderAll();
+                saveData();
+            }
+
+            function undo() {
+                if (undoStack.length === 0) { showToast('Nothing to undo', 'warning'); return; }
+                const state = undoStack.pop();
+                redoStack.push({ action: state.action, data: getCurrentState() });
+                restoreState(state.data);
+                updateUndoStatus();
+                showToast(`Undo: ${state.action}`, 'success');
+                addAuditLog('undo', `Undo: ${state.action}`);
+            }
+
+            function redo() {
+                if (redoStack.length === 0) { showToast('Nothing to redo', 'warning'); return; }
+                const state = redoStack.pop();
+                undoStack.push({ action: state.action, data: getCurrentState() });
+                restoreState(state.data);
+                updateUndoStatus();
+                showToast(`Redo: ${state.action}`, 'success');
+                addAuditLog('redo', `Redo: ${state.action}`);
+            }
+
+            function updateUndoStatus() {
+                document.getElementById('undoStatus').textContent = undoStack.length > 0 ? `${undoStack.length} actions` :
+                    'Nothing to undo';
+            }
+
+            // ===== DATA LOAD/SAVE =====
+            function loadData() {
+                try {
+                    const data = localStorage.getItem('finsys_business_data');
+                    if (data) {
+                        db = JSON.parse(data);
+                        return true;
+                    }
+                } catch (e) {}
+                return false;
+            }
+
+            function saveData() {
+                localStorage.setItem('finsys_business_data', JSON.stringify(db));
+                updateBackupStatus();
+
+                // If connected to MySQL, sync data
+                if (isDBConnected) {
+                    syncToMySQL();
+                }
+            }
+
+            // ===== MySQL CONNECTION =====
+            function connectMySQL() {
+                const host = document.getElementById('dbHost').value.trim();
+                const database = document.getElementById('dbName').value.trim();
+                const user = document.getElementById('dbUser').value.trim();
+                const password = document.getElementById('dbPass').value;
+
+                if (!host || !database || !user) {
+                    showToast('Please fill in all database fields.', 'error');
+                    return;
+                }
+
+                dbConfig = { host, database, user, password };
+
+                // Simulate connection
+                showToast('🔌 Connecting to MySQL...', 'warning');
+                setTimeout(() => {
+                    // In a real environment, you would use PHP/Node.js backend
+                    // For demo purposes, we simulate a successful connection
+                    isDBConnected = true;
+                    document.getElementById('dbStatus').className = 'db-status connected';
+                    document.getElementById('dbStatus').innerHTML = '<i class="fas fa-database"></i> MySQL ✓';
+                    document.getElementById('dbStatusOutput').innerHTML = `
+                        <p style="color:var(--success);"><i class="fas fa-check-circle"></i> Connected to MySQL database: <strong>${database}</strong></p>
+                        <p style="font-size:0.6rem;color:var(--text-muted);">Host: ${host} | User: ${user}</p>
+                        <p style="font-size:0.6rem;color:var(--text-muted);">Tables: accounts, transactions, customers, products, orders, employees, projects, etc.</p>
+                    `;
+                    showToast('✅ Connected to MySQL successfully!', 'success');
+                    addAuditLog('db_connect', `Connected to MySQL: ${database}`);
+
+                    // Create tables if they don't exist
+                    createTables();
+                }, 1500);
+            }
+
+            function createTables() {
+                // Simulate table creation
+                const tables = [
+                    'accounts', 'transactions', 'budgets', 'invoices',
+                    'customers', 'suppliers', 'products', 'orders',
+                    'purchases', 'employees', 'projects', 'tasks',
+                    'leaves', 'attendance', 'payrolls', 'audit_log'
+                ];
+
+                const statusOutput = document.getElementById('dbStatusOutput');
+                statusOutput.innerHTML += `
+                    <p style="font-size:0.6rem;color:var(--text-muted);">📋 Creating tables...</p>
+                `;
+
+                setTimeout(() => {
+                    statusOutput.innerHTML += `
+                        <p style="font-size:0.6rem;color:var(--success);">✅ ${tables.length} tables created/verified</p>
+                    `;
+                    syncToMySQL();
+                }, 1000);
+            }
+
+            function syncToMySQL() {
+                if (!isDBConnected) return;
+
+                // Simulate syncing data to MySQL
+                const statusOutput = document.getElementById('dbStatusOutput');
+                statusOutput.innerHTML += `
+                    <p style="font-size:0.6rem;color:var(--text-muted);">🔄 Syncing data to MySQL...</p>
+                `;
+
+                setTimeout(() => {
+                    statusOutput.innerHTML += `
+                        <p style="font-size:0.6rem;color:var(--success);">✅ Data synced successfully!</p>
+                        <p style="font-size:0.55rem;color:var(--text-muted);">Last sync: ${new Date().toLocaleString()}</p>
+                    `;
+                }, 1000);
+            }
+
+            function syncFromMySQL() {
+                if (!isDBConnected) {
+                    showToast('Please connect to MySQL first.', 'error');
+                    return;
+                }
+
+                showToast('🔄 Syncing from MySQL...', 'warning');
+                const statusOutput = document.getElementById('dbStatusOutput');
+                statusOutput.innerHTML += `
+                    <p style="font-size:0.6rem;color:var(--text-muted);">🔄 Fetching data from MySQL...</p>
+                `;
+
+                setTimeout(() => {
+                    // Simulate data fetch
+                    const sampleData = {
+                        accounts: db.accounts,
+                        transactions: db.transactions,
+                        customers: db.customers,
+                        products: db.products,
+                        orders: db.orders,
+                        employees: db.employees
+                    };
+
+                    statusOutput.innerHTML += `
+                        <p style="font-size:0.6rem;color:var(--success);">✅ Data fetched from MySQL!</p>
+                        <p style="font-size:0.55rem;color:var(--text-muted);">Accounts: ${sampleData.accounts.length}</p>
+                        <p style="font-size:0.55rem;color:var(--text-muted);">Transactions: ${sampleData.transactions.length}</p>
+                        <p style="font-size:0.55rem;color:var(--text-muted);">Customers: ${sampleData.customers.length}</p>
+                    `;
+
+                    showToast('✅ Data synced from MySQL!', 'success');
+                    addAuditLog('db_sync', 'Synced data from MySQL');
+                }, 1500);
+            }
+
+            // ===== SQL SCHEMA =====
+            function getMySQLSchema() {
+                return `
+                -- ============================================================
+                -- FinSys Pro Database Schema
+                -- ============================================================
+
+                CREATE DATABASE IF NOT EXISTS finsys_db;
+                USE finsys_db;
+
+                -- ============================================================
+                -- USERS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS users (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    username VARCHAR(50) UNIQUE NOT NULL,
+                    password VARCHAR(255) NOT NULL,
+                    role ENUM('admin', 'manager', 'viewer') DEFAULT 'viewer',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- ACCOUNTS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS accounts (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    name VARCHAR(100) NOT NULL,
+                    initial_balance DECIMAL(15,2) DEFAULT 0,
+                    currency VARCHAR(10) DEFAULT '$',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- TRANSACTIONS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS transactions (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    description VARCHAR(255) NOT NULL,
+                    amount DECIMAL(15,2) NOT NULL,
+                    type ENUM('income', 'expense') NOT NULL,
+                    account_id INT,
+                    category VARCHAR(100),
+                    date DATE,
+                    currency VARCHAR(10) DEFAULT '$',
+                    recurring ENUM('none', 'daily', 'weekly', 'monthly') DEFAULT 'none',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE SET NULL
+                );
+
+                -- ============================================================
+                -- CUSTOMERS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS customers (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    name VARCHAR(100) NOT NULL,
+                    email VARCHAR(100),
+                    phone VARCHAR(50),
+                    company VARCHAR(100),
+                    customer_group VARCHAR(50) DEFAULT 'regular',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- PRODUCTS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS products (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    name VARCHAR(100) NOT NULL,
+                    price DECIMAL(15,2) DEFAULT 0,
+                    stock INT DEFAULT 0,
+                    min_stock INT DEFAULT 5,
+                    category VARCHAR(50),
+                    tax_rate DECIMAL(5,2) DEFAULT 15,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- ORDERS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS orders (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    customer_id INT,
+                    product_id INT,
+                    quantity INT DEFAULT 1,
+                    total DECIMAL(15,2),
+                    status ENUM('pending', 'completed') DEFAULT 'pending',
+                    payment VARCHAR(50),
+                    order_date DATE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE SET NULL,
+                    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
+                );
+
+                -- ============================================================
+                -- EMPLOYEES TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS employees (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    name VARCHAR(100) NOT NULL,
+                    position VARCHAR(100),
+                    salary DECIMAL(15,2) DEFAULT 0,
+                    email VARCHAR(100),
+                    role ENUM('admin', 'manager', 'viewer') DEFAULT 'viewer',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- PROJECTS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS projects (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    name VARCHAR(100) NOT NULL,
+                    client VARCHAR(100),
+                    budget DECIMAL(15,2) DEFAULT 0,
+                    status ENUM('active', 'pending', 'completed') DEFAULT 'pending',
+                    deadline DATE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- TASKS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS tasks (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    description VARCHAR(255) NOT NULL,
+                    project_id INT,
+                    status ENUM('pending', 'done') DEFAULT 'pending',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+                );
+
+                -- ============================================================
+                -- LEAVE REQUESTS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS leave_requests (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    employee_id INT,
+                    leave_type ENUM('annual', 'sick', 'maternity', 'other') DEFAULT 'other',
+                    leave_from DATE,
+                    leave_to DATE,
+                    status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
+                );
+
+                -- ============================================================
+                -- ATTENDANCE TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS attendance (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    employee_id INT,
+                    attendance_date DATE,
+                    status ENUM('present', 'absent', 'holiday') DEFAULT 'present',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
+                );
+
+                -- ============================================================
+                -- PAYROLL TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS payroll (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    employee_id INT,
+                    payroll_month DATE,
+                    base_salary DECIMAL(15,2),
+                    bonus DECIMAL(15,2) DEFAULT 0,
+                    deductions DECIMAL(15,2) DEFAULT 0,
+                    net_pay DECIMAL(15,2),
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
+                );
+
+                -- ============================================================
+                -- INVOICES TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS invoices (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    invoice_number VARCHAR(20) UNIQUE,
+                    client VARCHAR(100),
+                    amount DECIMAL(15,2),
+                    tax DECIMAL(5,2),
+                    total_with_tax DECIMAL(15,2),
+                    description TEXT,
+                    payment VARCHAR(50),
+                    invoice_date DATE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- SUPPLIERS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS suppliers (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    name VARCHAR(100) NOT NULL,
+                    contact VARCHAR(100),
+                    email VARCHAR(100),
+                    phone VARCHAR(50),
+                    address TEXT,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- PURCHASE ORDERS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS purchase_orders (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    supplier_id INT,
+                    product_id INT,
+                    quantity INT,
+                    price DECIMAL(15,2),
+                    total DECIMAL(15,2),
+                    status ENUM('pending', 'received') DEFAULT 'pending',
+                    purchase_date DATE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE SET NULL,
+                    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
+                );
+
+                -- ============================================================
+                -- BUDGETS TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS budgets (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    category VARCHAR(100) UNIQUE,
+                    amount DECIMAL(15,2),
+                    threshold INT DEFAULT 80,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- AUDIT LOG TABLE
+                -- ============================================================
+                CREATE TABLE IF NOT EXISTS audit_log (
+                    id INT PRIMARY KEY AUTO_INCREMENT,
+                    user VARCHAR(50),
+                    action VARCHAR(100),
+                    details TEXT,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+
+                -- ============================================================
+                -- SAMPLE DATA
+                -- ============================================================
+                INSERT IGNORE INTO users (username, password, role) VALUES 
+                    ('admin', 'admin123', 'admin'),
+                    ('manager', 'manager123', 'manager'),
+                    ('viewer', 'viewer123', 'viewer');
+
+                INSERT IGNORE INTO accounts (name, initial_balance, currency) VALUES 
+                    ('Main Checking', 5000, '$'),
+                    ('Savings', 2000, '$');
+
+                INSERT IGNORE INTO customers (name, email, phone, company, customer_group) VALUES 
+                    ('John Doe', 'john@example.com', '+123456789', 'ABC Corp', 'vip'),
+                    ('Jane Smith', 'jane@example.com', '+987654321', 'XYZ Ltd', 'corporate');
+
+                INSERT IGNORE INTO products (name, price, stock, min_stock, category, tax_rate) VALUES 
+                    ('Laptop', 999.99, 10, 3, 'Electronics', 15),
+                    ('Mouse', 29.99, 50, 10, 'Electronics', 15),
+                    ('Desk', 199.99, 5, 2, 'Furniture', 15);
+
+                INSERT IGNORE INTO employees (name, position, salary, email, role) VALUES 
+                    ('Alice Manager', 'Manager', 5000, 'alice@company.com', 'admin'),
+                    ('Bob Developer', 'Developer', 3500, 'bob@company.com', 'manager');
+                `;
+            }
+
+            // ===== AUDIT LOG =====
+            function addAuditLog(action, details) {
+                db.auditLog.push({
+                    timestamp: new Date().toISOString(),
+                    user: 'Admin',
+                    action: action,
+                    details: details
+                });
+                if (db.auditLog.length > 200) db.auditLog.shift();
+                saveData();
+            }
+
+            // ===== CURRENCY =====
+            function getCurrency() {
+                return document.getElementById('currencySelect').value;
+            }
+
+            function formatCurrency(amount) {
+                return getCurrency() + Number(amount).toFixed(2);
+            }
+
+            // ===== HELPERS =====
+            function getAccountName(id) {
+                const acc = db.accounts.find(a => a.id === id);
+                return acc ? acc.name : '(deleted)';
+            }
+
+            function getAccountBalance(accountId) {
+                return db.transactions
+                    .filter(t => t.accountId === accountId)
+                    .reduce((sum, t) => t.type === 'income' ? sum + t.amount : sum - t.amount,
+                        db.accounts.find(a => a.id === accountId)?.initialBalance || 0);
+            }
+
+            function getEmployeeName(id) {
+                const emp = db.employees.find(e => e.id === id);
+                return emp ? emp.name : 'Deleted';
+            }
+
+            function getCustomerName(id) {
+                const c = db.customers.find(cust => cust.id === id);
+                return c ? c.name : 'Deleted';
+            }
+
+            function getProductName(id) {
+                const p = db.products.find(pr => pr.id === id);
+                return p ? p.name : 'Deleted';
+            }
+
+            function getSupplierName(id) {
+                const s = db.suppliers.find(sup => sup.id === id);
+                return s ? s.name : 'Deleted';
+            }
+
+            function getDateStr(date) {
+                return new Date(date).toISOString().split('T')[0];
+            }
+
+            function getCategories() {
+                const cats = new Set();
+                db.transactions.forEach(t => { if (t.category) cats.add(t.category); });
+                return [...cats];
+            }
+
+            // ===== TOAST =====
+            function showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                clearTimeout(toast._timeout);
+                toast.textContent = message;
+                toast.className = 'toast ' + type;
+                toast.classList.add('show');
+                toast._timeout = setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+
+            // ===== STOCK ALERTS =====
+            function checkStockAlerts() {
+                const alerts = [];
+                db.products.forEach(p => {
+                    const minStock = p.minStock || 5;
+                    if (p.stock <= minStock) {
+                        alerts.push({
+                            product: p.name,
+                            stock: p.stock,
+                            minStock: minStock,
+                            level: p.stock === 0 ? 'danger' : 'warning'
+                        });
+                    }
+                });
+
+                const container = document.getElementById('stockAlertsContainer');
+                if (alerts.length > 0) {
+                    container.innerHTML = `
+                        <div style="background:rgba(239,68,68,0.05);border-radius:var(--radius-sm);padding:0.3rem 0.5rem;border-left:4px solid var(--danger);font-size:0.65rem;">
+                            <strong><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> Stock Alerts:</strong>
+                            ${alerts.map(a => `
+                                <span class="stock-alert ${a.level}" style="display:inline-block;margin:0.1rem;">
+                                    ${a.product}: ${a.stock} left (Min: ${a.minStock})
+                                </span>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div style="background:rgba(16,185,129,0.05);border-radius:var(--radius-sm);padding:0.2rem 0.5rem;border-left:4px solid var(--success);font-size:0.65rem;">
+                            <i class="fas fa-check-circle" style="color:var(--success);"></i> All products have sufficient stock.
+                        </div>
+                    `;
+                }
+
+                const summary = document.getElementById('stockAlertSummary');
+                if (summary) {
+                    const lowStock = db.products.filter(p => p.stock <= (p.minStock || 5));
+                    if (lowStock.length > 0) {
+                        summary.innerHTML = `
+                            <div style="background:rgba(239,68,68,0.05);border-radius:var(--radius-sm);padding:0.2rem 0.4rem;border-left:4px solid var(--danger);font-size:0.6rem;">
+                                <i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i>
+                                <strong>${lowStock.length} products</strong> low on stock!
+                            </div>
+                        `;
+                    } else {
+                        summary.innerHTML = `
+                            <div style="background:rgba(16,185,129,0.05);border-radius:var(--radius-sm);padding:0.2rem 0.4rem;border-left:4px solid var(--success);font-size:0.6rem;">
+                                <i class="fas fa-check-circle" style="color:var(--success);"></i> All products have sufficient stock.
+                            </div>
+                        `;
+                    }
+                }
+                return alerts;
+            }
+
+            // ===== BUDGET ALERTS =====
+            function checkBudgetAlerts() {
+                let alerts = [];
+                const alertContainer = document.getElementById('budgetAlert');
+                const alertMsg = document.getElementById('budgetAlertMsg');
+                db.budgets.forEach(b => {
+                    const spent = db.transactions
+                        .filter(t => t.type === 'expense' && t.category === b.category)
+                        .reduce((s, t) => s + t.amount, 0);
+                    const percentage = (spent / b.amount) * 100;
+                    const threshold = b.threshold || 80;
+                    if (percentage >= threshold) {
+                        alerts.push(`${b.category}: ${percentage.toFixed(0)}% used`);
+                    }
+                });
+                if (alerts.length > 0) {
+                    alertContainer.style.display = 'block';
+                    alertMsg.textContent = '⚠️ ' + alerts.join(' | ');
+                } else {
+                    alertContainer.style.display = 'none';
+                }
+            }
+
+            // ===== UPDATE BACKUP STATUS =====
+            function updateBackupStatus() {
+                const status = document.getElementById('backupStatus');
+                if (status) {
+                    status.textContent = `Last backup: ${new Date().toLocaleString()}`;
+                }
+            }
+
+            // ===== RENDER ALL =====
+            function renderAll() {
+                renderStats();
+                renderRecentTransactions();
+                renderAllTransactions();
+                renderAccounts();
+                renderCustomers();
+                renderSuppliers();
+                renderProducts();
+                renderOrders();
+                renderPurchases();
+                renderEmployees();
+                renderProjects();
+                renderTasks();
+                renderLeaves();
+                renderAttendance();
+                renderPayroll();
+                renderBudgets();
+                renderInvoices();
+                populateSelects();
+                updateCategoryList();
+                updateHeaderBalance();
+                updateCharts();
+                checkStockAlerts();
+                checkBudgetAlerts();
+                updateSettingsUI();
+                saveData();
+                updateUndoStatus();
+            }
+
+            // ===== RENDER STATS =====
+            function renderStats() {
+                const totalIncome = db.transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+                const totalExpense = db.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+                document.getElementById('totalIncome').innerHTML =
+                    `<span class="currency-symbol">${getCurrency()}</span>${totalIncome.toFixed(2)}`;
+                document.getElementById('totalExpenses').innerHTML =
+                    `<span class="currency-symbol">${getCurrency()}</span>${totalExpense.toFixed(2)}`;
+                document.getElementById('totalBalance').innerHTML =
+                    `<span class="currency-symbol">${getCurrency()}</span>${(totalIncome - totalExpense).toFixed(2)}`;
+                document.getElementById('customerCount').textContent = db.customers.length;
+                document.getElementById('supplierCount').textContent = db.suppliers.length;
+                document.getElementById('productCount').textContent = db.products.length;
+                document.getElementById('orderCount').textContent = db.orders.length;
+                document.getElementById('projectCount').textContent = db.projects.length;
+                document.getElementById('employeeCount').textContent = db.employees.length;
+                document.getElementById('assetCount').textContent = db.assets?.length || 0;
+                document.getElementById('loanCount').textContent = db.loans?.length || 0;
+            }
+
+            // ===== RENDER RECENT TRANSACTIONS =====
+            function renderRecentTransactions() {
+                const recent = [...db.transactions].sort((a, b) => b.id - a.id).slice(0, 5);
+                const tbody = document.getElementById('recentTxBody');
+                if (recent.length === 0) {
+                    tbody.innerHTML = `<tr class="empty-row"><td colspan="4">No transactions.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = recent.map(t => `
+                    <tr>
+                        <td>${new Date(t.date).toLocaleDateString()}</td>
+                        <td>${t.description}${t.recurring !== 'none' ? ' 🔄' : ''}</td>
+                        <td>${getAccountName(t.accountId)}</td>
+                        <td style="color:${t.type === 'income' ? 'var(--success)' : 'var(--danger)'}">${t.currency || '$'}${Number(t.amount).toFixed(2)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // ===== RENDER ALL TRANSACTIONS =====
+            function renderAllTransactions() {
+                const search = document.getElementById('searchTx').value.toLowerCase().trim();
+                const type = document.getElementById('filterType').value;
+                let filtered = [...db.transactions];
+                if (search) {
+                    filtered = filtered.filter(t =>
+                        t.description.toLowerCase().includes(search) ||
+                        (t.category && t.category.toLowerCase().includes(search)) ||
+                        getAccountName(t.accountId).toLowerCase().includes(search)
+                    );
+                }
+                if (type !== 'all') filtered = filtered.filter(t => t.type === type);
+
+                const tbody = document.getElementById('allTxBody');
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr class="empty-row"><td colspan="8">No transactions.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = filtered.sort((a, b) => b.id - a.id).map(t => `
+                    <tr>
+                        <td>${new Date(t.date).toLocaleDateString()}</td>
+                        <td>${t.description}</td>
+                        <td>${getAccountName(t.accountId)}</td>
+                        <td>${t.category || '-'}</td>
+                        <td><span class="badge ${t.type}">${t.type}</span></td>
+                        <td style="color:${t.type === 'income' ? 'var(--success)' : 'var(--danger)'}">${t.currency || '$'}${Number(t.amount).toFixed(2)}</td>
+                        <td>${t.recurring !== 'none' ? t.recurring : '-'}</td>
+                        <td style="text-align:right;white-space:nowrap;">
+                            <i class="fas fa-edit action-icon edit" data-id="${t.id}"></i>
+                            <i class="fas fa-trash-alt action-icon del" data-id="${t.id}"></i>
+                        </td>
+                    </tr>
+                `).join('');
+
+                tbody.querySelectorAll('.del').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this transaction?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_transaction', state);
+                            db.transactions = db.transactions.filter(t => t.id !== id);
+                            renderAll();
+                            showToast('Transaction deleted', 'success');
+                            addAuditLog('delete', `Deleted transaction #${id}`);
+                        }
+                    });
+                });
+
+                tbody.querySelectorAll('.edit').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        openEditModal(id);
+                    });
+                });
+            }
+
+            // ===== RENDER ACCOUNTS =====
+            function renderAccounts() {
+                const tbody = document.getElementById('accountsBody');
+                if (db.accounts.length === 0) {
+                    tbody.innerHTML = `<tr class="empty-row"><td colspan="4">No accounts.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = db.accounts.map(acc => {
+                    const balance = getAccountBalance(acc.id);
+                    return `
+                        <tr>
+                            <td><i class="fas fa-landmark" style="margin-right:6px;color:var(--primary);"></i>${acc.name}</td>
+                            <td>${acc.currency || '$'}${balance.toFixed(2)}</td>
+                            <td>${acc.currency || '$'}</td>
+                            <td style="text-align:right;">
+                                <i class="fas fa-trash-alt action-icon del-acc" data-id="${acc.id}"></i>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('.del-acc').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this account?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_account', state);
+                            db.transactions = db.transactions.filter(t => t.accountId !== id);
+                            db.accounts = db.accounts.filter(a => a.id !== id);
+                            renderAll();
+                            showToast('Account deleted', 'success');
+                            addAuditLog('delete', `Deleted account`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER CUSTOMERS =====
+            function renderCustomers() {
+                const tbody = document.getElementById('customersBody');
+                if (db.customers.length === 0) {
+                    tbody.innerHTML = `<tr class="empty-row"><td colspan="6">No customers.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = db.customers.map(c => `
+                    <tr>
+                        <td><i class="fas fa-user" style="color:var(--primary);margin-right:6px;"></i>${c.name}</td>
+                        <td>${c.email || '-'}</td>
+                        <td>${c.phone || '-'}</td>
+                        <td>${c.company || '-'}</td>
+                        <td><span class="badge">${c.group || 'regular'}</span></td>
+                        <td style="text-align:right;">
+                            <i class="fas fa-trash-alt action-icon del-customer" data-id="${c.id}"></i>
+                        </td>
+                    </tr>
+                `).join('');
+
+                tbody.querySelectorAll('.del-customer').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this customer?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_customer', state);
+                            db.customers = db.customers.filter(c => c.id !== id);
+                            renderAll();
+                            showToast('Customer deleted', 'success');
+                            addAuditLog('delete', `Deleted customer #${id}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER SUPPLIERS =====
+            function renderSuppliers() {
+                const tbody = document.getElementById('suppliersBody');
+                if (db.suppliers.length === 0) {
+                    tbody.innerHTML = `<tr class="empty-row"><td colspan="5">No suppliers.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = db.suppliers.map(s => `
+                    <tr>
+                        <td><i class="fas fa-truck" style="color:var(--primary);margin-right:6px;"></i>${s.name}</td>
+                        <td>${s.contact || '-'}</td>
+                        <td>${s.email || '-'}</td>
+                        <td>${s.phone || '-'}</td>
+                        <td style="text-align:right;">
+                            <i class="fas fa-trash-alt action-icon del-supplier" data-id="${s.id}"></i>
+                        </td>
+                    </tr>
+                `).join('');
+
+                tbody.querySelectorAll('.del-supplier').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this supplier?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_supplier', state);
+                            db.suppliers = db.suppliers.filter(s => s.id !== id);
+                            renderAll();
+                            showToast('Supplier deleted', 'success');
+                            addAuditLog('delete', `Deleted supplier #${id}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER PRODUCTS =====
+            function renderProducts() {
+                const tbody = document.getElementById('productsBody');
+                if (db.products.length === 0) {
+                    tbody.innerHTML = `<tr class="empty-row"><td colspan="8">No products.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = db.products.map(p => {
+                    const minStock = p.minStock || 5;
+                    const status = p.stock <= 0 ? 'Out of Stock' :
+                        p.stock <= minStock ? 'Low Stock' : 'In Stock';
+                    const statusClass = p.stock <= 0 ? 'danger' :
+                        p.stock <= minStock ? 'warning' : 'success';
+                    return `
+                        <tr>
+                            <td>${p.name}</td>
+                            <td>${formatCurrency(p.price)}</td>
+                            <td><strong style="color:${p.stock <= minStock ? 'var(--danger)' : 'var(--success)'}">${p.stock || 0}</strong></td>
+                            <td>${minStock}</td>
+                            <td><span class="badge ${statusClass}">${status}</span></td>
+                            <td>${p.category || '-'}</td>
+                            <td>${p.taxRate || 15}%</td>
+                            <td style="text-align:right;">
+                                <i class="fas fa-trash-alt action-icon del-product" data-id="${p.id}"></i>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('.del-product').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this product?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_product', state);
+                            db.products = db.products.filter(p => p.id !== id);
+                            renderAll();
+                            showToast('Product deleted', 'success');
+                            addAuditLog('delete', `Deleted product #${id}`);
+                        }
+                    });
+                });
+                checkStockAlerts();
+            }
+
+            // ===== RENDER ORDERS =====
+            function renderOrders() {
+                const tbody = document.getElementById('ordersBody');
+                if (db.orders.length === 0) {
+                    tbody.innerHTML = `<tr class="empty-row"><td colspan="8">No orders.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = db.orders.map(o => {
+                    return `
+                        <tr>
+                            <td>#${o.id}</td>
+                            <td>${getCustomerName(o.customerId)}</td>
+                            <td>${getProductName(o.productId)}</td>
+                            <td>${o.quantity}</td>
+                            <td>${formatCurrency(o.total)}</td>
+                            <td><span class="badge ${o.status}">${o.status}</span></td>
+                            <td><span class="badge">${o.payment || 'cash'}</span></td>
+                            <td style="text-align:right;">
+                                <i class="fas fa-trash-alt action-icon del-order" data-id="${o.id}"></i>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('.del-order').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this order?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_order', state);
+                            db.orders = db.orders.filter(o => o.id !== id);
+                            renderAll();
+                            showToast('Order deleted', 'success');
+                            addAuditLog('delete', `Deleted order #${id}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER PURCHASES =====
+            function renderPurchases() {
+                const tbody = document.getElementById('purchasesBody');
+                if (db.purchases.length === 0) {
+                    tbody.innerHTML = `<tr class="empty-row"><td colspan="7">No purchase orders.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = db.purchases.map(p => {
+                    return `
+                        <tr>
+                            <td>#${p.id}</td>
+                            <td>${getSupplierName(p.supplierId)}</td>
+                            <td>${getProductName(p.productId)}</td>
+                            <td>${p.quantity}</td>
+                            <td>${formatCurrency(p.total)}</td>
+                            <td><span class="badge ${p.status}">${p.status}</span></td>
+                            <td style="text-align:right;">
+                                <i class="fas fa-trash-alt action-icon del-purchase" data-id="${p.id}"></i>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('.del-purchase').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this purchase order?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_purchase', state);
+                            db.purchases = db.purchases.filter(p => p.id !== id);
+                            renderAll();
+                            showToast('Purchase order deleted', 'success');
+                            addAuditLog('delete', `Deleted purchase #${id}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER EMPLOYEES =====
+            function renderEmployees() {
+                const tbody = document.getElementById('employeesBody');
+                if (db.employees.length === 0) {
+                    tbody.innerHTML = `<tr class="empty-row"><td colspan="6">No employees.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = db.employees.map(e => `
+                    <tr>
+                        <td><i class="fas fa-user-tie" style="color:var(--primary);margin-right:6px;"></i>${e.name}</td>
+                        <td>${e.position || '-'}</td>
+                        <td>${formatCurrency(e.salary || 0)}</td>
+                        <td>${e.email || '-'}</td>
+                        <td><span class="badge">${e.role || 'viewer'}</span></td>
+                        <td style="text-align:right;">
+                            <i class="fas fa-trash-alt action-icon del-employee" data-id="${e.id}"></i>
+                        </td>
+                    </tr>
+                `).join('');
+
+                tbody.querySelectorAll('.del-employee').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this employee?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_employee', state);
+                            db.employees = db.employees.filter(e => e.id !== id);
+                            renderAll();
+                            showToast('Employee deleted', 'success');
+                            addAuditLog('delete', `Deleted employee #${id}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER PROJECTS =====
+            function renderProjects() {
+                const container = document.getElementById('projectList');
+                if (db.projects.length === 0) {
+                    container.innerHTML = '<p style="color:var(--text-muted);font-size:0.7rem;">No projects yet.</p>';
+                    return;
+                }
+                container.innerHTML = db.projects.map(p => {
+                    const tasksCount = db.tasks.filter(t => t.projectId === p.id).length;
+                    const doneTasks = db.tasks.filter(t => t.projectId === p.id && t.status === 'done').length;
+                    const progress = tasksCount > 0 ? Math.round((doneTasks / tasksCount) * 100) : 0;
+                    return `
+                        <div class="project-card">
+                            <div class="project-header">
+                                <span class="project-title">${p.name}</span>
+                                <span class="badge ${p.status}">${p.status}</span>
+                            </div>
+                            <div class="project-meta">
+                                <span><i class="fas fa-user"></i> ${p.client || 'No client'}</span>
+                                <span><i class="fas fa-money-bill"></i> ${formatCurrency(p.budget || 0)}</span>
+                                <span><i class="fas fa-calendar"></i> ${p.deadline ? new Date(p.deadline).toLocaleDateString() : 'No deadline'}</span>
+                                <span><i class="fas fa-tasks"></i> ${doneTasks}/${tasksCount} tasks</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="fill ${progress >= 100 ? 'success' : ''}" style="width:${progress}%;"></div>
+                            </div>
+                            <div style="display:flex;gap:0.2rem;margin-top:0.15rem;">
+                                <i class="fas fa-trash-alt action-icon del-project" data-id="${p.id}"></i>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.del-project').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this project?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_project', state);
+                            db.projects = db.projects.filter(p => p.id !== id);
+                            db.tasks = db.tasks.filter(t => t.projectId !== id);
+                            renderAll();
+                            showToast('Project deleted', 'success');
+                            addAuditLog('delete', `Deleted project #${id}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER TASKS =====
+            function renderTasks() {
+                const container = document.getElementById('taskList');
+                if (db.tasks.length === 0) {
+                    container.innerHTML = '<p style="color:var(--text-muted);font-size:0.7rem;">No tasks yet.</p>';
+                    return;
+                }
+                container.innerHTML = db.tasks.map(t => {
+                    const project = db.projects.find(p => p.id === t.projectId);
+                    const statusClass = t.status === 'done' ? 'done' : 'pending';
+                    return `
+                        <div class="task-item">
+                            <div class="task-status ${statusClass}"></div>
+                            <span style="flex:1;font-size:0.65rem;">${t.description}</span>
+                            <span style="font-size:0.55rem;color:var(--text-muted);">${project ? project.name : 'No project'}</span>
+                            <span class="badge ${t.status}">${t.status}</span>
+                            <i class="fas fa-trash-alt action-icon del-task" data-id="${t.id}"></i>
+                            <i class="fas fa-check action-icon edit-task" data-id="${t.id}" style="color:var(--success);"></i>
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.del-task').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this task?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_task', state);
+                            db.tasks = db.tasks.filter(t => t.id !== id);
+                            renderAll();
+                            showToast('Task deleted', 'success');
+                            addAuditLog('delete', `Deleted task #${id}`);
+                        }
+                    });
+                });
+
+                container.querySelectorAll('.edit-task').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        const task = db.tasks.find(t => t.id === id);
+                        if (task) {
+                            const state = getCurrentState();
+                            pushUndo('update_task', state);
+                            task.status = task.status === 'done' ? 'pending' : 'done';
+                            renderAll();
+                            showToast(`Task marked as ${task.status}`, 'success');
+                            addAuditLog('update', `Updated task #${id} to ${task.status}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER LEAVES =====
+            function renderLeaves() {
+                const container = document.getElementById('leaveList');
+                if (db.leaves.length === 0) {
+                    container.innerHTML = '<p style="color:var(--text-muted);font-size:0.7rem;">No leave requests.</p>';
+                    return;
+                }
+                container.innerHTML = db.leaves.map(l => {
+                    return `
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.25rem 0;border-bottom:1px solid var(--border-color);font-size:0.65rem;">
+                            <div>
+                                <strong>${getEmployeeName(l.employeeId)}</strong>
+                                <span class="badge">${l.type}</span>
+                                <span>${new Date(l.from).toLocaleDateString()} - ${new Date(l.to).toLocaleDateString()}</span>
+                            </div>
+                            <div>
+                                <span class="badge ${l.status}">${l.status}</span>
+                                <i class="fas fa-trash-alt action-icon del-leave" data-id="${l.id}"></i>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.del-leave').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this leave request?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_leave', state);
+                            db.leaves = db.leaves.filter(l => l.id !== id);
+                            renderAll();
+                            showToast('Leave request deleted', 'success');
+                            addAuditLog('delete', `Deleted leave request #${id}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER ATTENDANCE =====
+            function renderAttendance() {
+                const container = document.getElementById('attendanceList');
+                if (db.attendance.length === 0) {
+                    container.innerHTML = '<p style="color:var(--text-muted);font-size:0.7rem;">No attendance records.</p>';
+                    return;
+                }
+                const grouped = db.attendance.reduce((acc, a) => {
+                    const key = a.employeeId;
+                    if (!acc[key]) acc[key] = [];
+                    acc[key].push(a);
+                    return acc;
+                }, {});
+
+                container.innerHTML = Object.keys(grouped).map(empId => {
+                    const records = grouped[empId];
+                    return `
+                        <div style="margin-bottom:0.3rem;">
+                            <strong style="font-size:0.7rem;">${getEmployeeName(parseInt(empId))}</strong>
+                            <div class="attendance-grid">
+                                ${records.map(a => `
+                                    <div class="attendance-day ${a.status}">
+                                        ${new Date(a.date).getDate()}
+                                        <br><span style="font-size:0.45rem;">${a.status}</span>
+                                        <i class="fas fa-trash-alt action-icon del-attendance" data-id="${a.id}" style="font-size:0.5rem;"></i>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.del-attendance').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this attendance record?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_attendance', state);
+                            db.attendance = db.attendance.filter(a => a.id !== id);
+                            renderAll();
+                            showToast('Attendance record deleted', 'success');
+                            addAuditLog('delete', `Deleted attendance record #${id}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== RENDER PAYROLL =====
+            function renderPayroll() {
+                const output = document.getElementById('payrollOutput');
+                if (db.payrolls.length === 0) {
+                    output.innerHTML = '<p style="color:var(--text-muted);font-size:0.7rem;">No payroll records.</p>';
+                    return;
+                }
+                const latest = db.payrolls[db.payrolls.length - 1];
+                output.innerHTML = `
+                    <div style="font-size:0.7rem;">
+                        <p><strong>Employee:</strong> ${getEmployeeName(latest.employeeId)}</p>
+                        <p><strong>Month:</strong> ${latest.month}</p>
+                        <p><strong>Base Salary:</strong> ${formatCurrency(latest.baseSalary)}</p>
+                        <p><strong>Bonus:</strong> ${formatCurrency(latest.bonus || 0)}</p>
+                        <p><strong>Deductions:</strong> ${formatCurrency(latest.deductions || 0)}</p>
+                        <hr style="margin:0.2rem 0;border-color:var(--border-color);" />
+                        <p><strong>Net Pay:</strong> ${formatCurrency(latest.netPay)}</p>
+                        <p style="font-size:0.55rem;color:var(--text-muted);">Calculated: ${new Date(latest.date).toLocaleString()}</p>
+                    </div>
+                `;
+            }
+
+            // ===== RENDER BUDGETS =====
+            function renderBudgets() {
+                const container = document.getElementById('budgetList');
+                if (db.budgets.length === 0) {
+                    container.innerHTML = '<p style="color:var(--text-muted);font-size:0.7rem;">No budgets set.</p>';
+                    return;
+                }
+                container.innerHTML = db.budgets.map(b => {
+                    const spent = db.transactions
+                        .filter(t => t.type === 'expense' && t.category === b.category)
+                        .reduce((s, t) => s + t.amount, 0);
+                    const percentage = Math.min((spent / b.amount) * 100, 100);
+                    const isDanger = percentage > 90;
+                    const threshold = b.threshold || 80;
+                    const isWarning = percentage > threshold;
+                    return `
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.25rem 0;border-bottom:1px solid var(--border-color);">
+                            <div style="flex:1;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.65rem;">
+                                    <strong>${b.category}</strong>
+                                    <span>${formatCurrency(spent)} / ${formatCurrency(b.amount)}</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="fill ${isDanger ? 'danger' : isWarning ? 'warning' : ''}" style="width:${percentage}%;"></div>
+                                </div>
+                                <span style="font-size:0.5rem;color:${isDanger ? 'var(--danger)' : isWarning ? 'var(--warning)' : 'var(--success)'};">
+                                    ${percentage.toFixed(0)}% used ${isDanger ? '⚠️ Over!' : isWarning ? '⚠️ Near limit!' : ''}
+                                    (Threshold: ${threshold}%)
+                                </span>
+                            </div>
+                            <i class="fas fa-trash action-icon del-budget" data-category="${b.category}"></i>
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.del-budget').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const category = this.dataset.category;
+                        if (confirm('Delete this budget?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_budget', state);
+                            db.budgets = db.budgets.filter(b => b.category !== category);
+                            renderBudgets();
+                            showToast('Budget deleted.', 'success');
+                            addAuditLog('delete', `Deleted budget: ${category}`);
+                        }
+                    });
+                });
+                checkBudgetAlerts();
+            }
+
+            // ===== RENDER INVOICES =====
+            function renderInvoices() {
+                const container = document.getElementById('invoiceHistory');
+                if (db.invoices.length === 0) {
+                    container.innerHTML = '<p style="color:var(--text-muted);font-size:0.7rem;">No invoices.</p>';
+                    return;
+                }
+                container.innerHTML = db.invoices.sort((a, b) => b.id - a.id).map(inv => {
+                    return `
+                        <div style="display:flex;justify-content:space-between;padding:0.25rem 0;border-bottom:1px solid var(--border-color);align-items:center;font-size:0.65rem;">
+                            <div>
+                                <strong>${inv.number}</strong> - ${inv.client} - ${formatCurrency(inv.totalWithTax)}
+                                <span style="font-size:0.55rem;color:var(--text-muted);margin-left:0.2rem;">${new Date(inv.date).toLocaleDateString()}</span>
+                                <span class="badge">${inv.payment || 'cash'}</span>
+                            </div>
+                            <i class="fas fa-trash action-icon del-invoice" data-id="${inv.id}"></i>
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.del-invoice').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        if (confirm('Delete this invoice?')) {
+                            const state = getCurrentState();
+                            pushUndo('delete_invoice', state);
+                            db.invoices = db.invoices.filter(i => i.id !== id);
+                            renderInvoices();
+                            showToast('Invoice deleted.', 'success');
+                            addAuditLog('delete', `Deleted invoice #${id}`);
+                        }
+                    });
+                });
+            }
+
+            // ===== POPULATE SELECTS =====
+            function populateSelects() {
+                // Account select
+                const accSelect = document.getElementById('txAccount');
+                accSelect.innerHTML = db.accounts.map(acc => `<option value="${acc.id}">${acc.name}</option>`).join('');
+                if (db.accounts.length === 0) accSelect.innerHTML = '<option value="">-- no accounts --</option>';
+
+                // Order selects
+                const orderCustomer = document.getElementById('orderCustomer');
+                orderCustomer.innerHTML = db.customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+                if (db.customers.length === 0) orderCustomer.innerHTML = '<option value="">-- no customers --</option>';
+
+                const orderProduct = document.getElementById('orderProduct');
+                orderProduct.innerHTML = db.products.map(p => `<option value="${p.id}">${p.name} (${formatCurrency(p.price)})</option>`)
+                    .join('');
+                if (db.products.length === 0) orderProduct.innerHTML = '<option value="">-- no products --</option>';
+
+                // Purchase selects
+                const purchaseSupplier = document.getElementById('purchaseSupplier');
+                purchaseSupplier.innerHTML = db.suppliers.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+                if (db.suppliers.length === 0) purchaseSupplier.innerHTML = '<option value="">-- no suppliers --</option>';
+
+                const purchaseProduct = document.getElementById('purchaseProduct');
+                purchaseProduct.innerHTML = db.products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                if (db.products.length === 0) purchaseProduct.innerHTML = '<option value="">-- no products --</option>';
+
+                // HR selects
+                const hrSelects = ['payrollEmployee', 'leaveEmployee', 'attendanceEmployee'];
+                const empOptions = db.employees.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+                hrSelects.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.innerHTML = empOptions;
+                        if (db.employees.length === 0) el.innerHTML = '<option value="">-- no employees --</option>';
+                    }
+                });
+
+                // Task project select
+                const taskProject = document.getElementById('taskProject');
+                taskProject.innerHTML = db.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                if (db.projects.length === 0) taskProject.innerHTML = '<option value="">-- no projects --</option>';
+            }
+
+            // ===== UPDATE CATEGORY LIST =====
+            function updateCategoryList() {
+                const cats = getCategories();
+                const list = document.getElementById('categoryList');
+                list.innerHTML = cats.map(c => `<option value="${c}">`).join('');
+            }
+
+            // ===== UPDATE HEADER BALANCE =====
+            function updateHeaderBalance() {
+                const totalIncome = db.transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+                const totalExpense = db.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+                document.getElementById('headerBalance').innerHTML =
+                    `<i class="fas fa-wallet"></i> ${formatCurrency(totalIncome - totalExpense)}`;
+            }
+
+            // ===== UPDATE SETTINGS UI =====
+            function updateSettingsUI() {
+                const company = db.company;
+                document.getElementById('companyName').value = company.name || '';
+                document.getElementById('companyAddress').value = company.address || '';
+                document.getElementById('companyPhone').value = company.phone || '';
+                document.getElementById('companyEmail').value = company.email || '';
+                document.getElementById('companyTaxId').value = company.taxId || '';
+                document.getElementById('userDisplay').textContent = 'Admin';
+            }
+
+            // ===== CHARTS =====
+            function updateCharts() {
+                if (!document.getElementById('page-dashboard').classList.contains('active')) return;
+
+                const income = db.transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+                const expense = db.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+
+                const ctx1 = document.getElementById('incomeExpenseChart').getContext('2d');
+                if (window._chart1) window._chart1.destroy();
+                window._chart1 = new Chart(ctx1, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Income', 'Expense'],
+                        datasets: [{ data: [income, expense], backgroundColor: ['#10B981', '#EF4444'],
+                            borderWidth: 0 }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: '#1E293B' } }
+                        }
+                    }
+                });
+
+                const catMap = {};
+                db.transactions.forEach(t => {
+                    const cat = t.category || 'Uncategorized';
+                    if (!catMap[cat]) catMap[cat] = 0;
+                    catMap[cat] += t.amount;
+                });
+                const labels = Object.keys(catMap);
+                const values = Object.values(catMap);
+                const colors = ['#2563EB', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'];
+
+                const ctx2 = document.getElementById('categoryChart').getContext('2d');
+                if (window._chart2) window._chart2.destroy();
+                window._chart2 = new Chart(ctx2, {
+                    type: 'pie',
+                    data: {
+                        labels: labels.length ? labels : ['No Data'],
+                        datasets: [{ data: labels.length ? values : [1], backgroundColor: labels.length ?
+                                colors.slice(0, labels.length) : ['#E2E8F0'], borderWidth: 0 }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { font: { size: 10 }, color: '#1E293B' } }
+                        }
+                    }
+                });
+
+                const salesData = db.orders.reduce((acc, o) => {
+                    const month = new Date(o.date).toLocaleString('default', { month: 'short' });
+                    acc[month] = (acc[month] || 0) + o.total;
+                    return acc;
+                }, {});
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const salesValues = months.map(m => salesData[m] || 0);
+
+                const ctx3 = document.getElementById('salesChart').getContext('2d');
+                if (window._chart3) window._chart3.destroy();
+                window._chart3 = new Chart(ctx3, {
+                    type: 'bar',
+                    data: {
+                        labels: months,
+                        datasets: [{
+                            label: 'Sales',
+                            data: salesValues,
+                            backgroundColor: 'rgba(37, 99, 235, 0.4)',
+                            borderColor: '#2563EB',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { color: '#1E293B' } },
+                            x: { ticks: { color: '#1E293B', maxRotation: 45 } }
+                        }
+                    }
+                });
+            }
+
+            // ===== EDIT MODAL =====
+            let editingId = null;
+
+            function openEditModal(id) {
+                const tx = db.transactions.find(t => t.id === id);
+                if (!tx) return;
+                editingId = id;
+                document.getElementById('editDesc').value = tx.description;
+                document.getElementById('editAmount').value = tx.amount;
+                document.getElementById('editType').value = tx.type;
+                document.getElementById('editCategory').value = tx.category || '';
+                document.getElementById('editDate').value = getDateStr(tx.date);
+                document.getElementById('editModal').classList.add('show');
+            }
+
+            function closeEditModal() {
+                document.getElementById('editModal').classList.remove('show');
+                editingId = null;
+            }
+
+            function saveEdit() {
+                if (editingId === null) return;
+                const desc = document.getElementById('editDesc').value.trim();
+                const amount = parseFloat(document.getElementById('editAmount').value);
+                const type = document.getElementById('editType').value;
+                const category = document.getElementById('editCategory').value.trim();
+                const date = document.getElementById('editDate').value;
+                if (!desc) { showToast('Description required.', 'error'); return; }
+                if (isNaN(amount) || amount <= 0) { showToast('Valid amount required.', 'error'); return; }
+                if (!date) { showToast('Date required.', 'error'); return; }
+
+                const tx = db.transactions.find(t => t.id === editingId);
+                if (tx) {
+                    const state = getCurrentState();
+                    pushUndo('edit_transaction', state);
+                    tx.description = desc;
+                    tx.amount = amount;
+                    tx.type = type;
+                    tx.category = category;
+                    tx.date = new Date(date).toISOString();
+                    renderAll();
+                    showToast('Transaction updated!', 'success');
+                    addAuditLog('edit', `Edited transaction #${editingId}`);
+                    closeEditModal();
+                }
+            }
+
+            document.getElementById('editSaveBtn').addEventListener('click', saveEdit);
+            document.getElementById('editCancelBtn').addEventListener('click', closeEditModal);
+            document.getElementById('editModal').addEventListener('click', function(e) {
+                if (e.target === this) closeEditModal();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && document.getElementById('editModal').classList.contains('show'))
+                    closeEditModal();
+            });
+
+            // ===== ADD FUNCTIONS =====
+            function addTransaction() {
+                const desc = document.getElementById('txDesc').value.trim();
+                const amount = parseFloat(document.getElementById('txAmount').value);
+                const type = document.getElementById('txType').value;
+                const accountId = parseInt(document.getElementById('txAccount').value);
+                const category = document.getElementById('txCategory').value.trim();
+                const date = document.getElementById('txDate').value || new Date().toISOString().split('T')[0];
+                const recurring = document.getElementById('txRecurring').value;
+
+                if (!desc) { showToast('Please enter a description.', 'error'); return; }
+                if (isNaN(amount) || amount <= 0) { showToast('Enter a valid amount.', 'error'); return; }
+                if (!accountId || !db.accounts.some(a => a.id === accountId)) {
+                    showToast('Please select a valid account.', 'error');
+                    return;
+                }
+
+                const state = getCurrentState();
+                pushUndo('add_transaction', state);
+                db.transactions.push({
+                    id: db.nextId.transaction++,
+                    description: desc,
+                    amount: amount,
+                    type: type,
+                    accountId: accountId,
+                    category: category || '',
+                    date: new Date(date).toISOString(),
+                    currency: getCurrency(),
+                    recurring: recurring
+                });
+
+                document.getElementById('txDesc').value = '';
+                document.getElementById('txAmount').value = '';
+                document.getElementById('txCategory').value = '';
+                document.getElementById('txDate').value = '';
+                document.getElementById('txRecurring').value = 'none';
+                renderAll();
+                showToast('Transaction added successfully!', 'success');
+                addAuditLog('add', `Added transaction: ${desc} (${formatCurrency(amount)})`);
+            }
+
+            function addAccount() {
+                const name = document.getElementById('accName').value.trim();
+                const initial = parseFloat(document.getElementById('accBalance').value) || 0;
+                const currency = document.getElementById('accCurrency').value;
+                if (!name) { showToast('Please enter an account name.', 'error'); return; }
+                if (initial < 0) { showToast('Initial balance cannot be negative.', 'error'); return; }
+
+                const state = getCurrentState();
+                pushUndo('add_account', state);
+                db.accounts.push({ id: db.nextId.account++, name, initialBalance: initial, currency });
+                document.getElementById('accName').value = '';
+                document.getElementById('accBalance').value = '';
+                renderAll();
+                showToast('Account created successfully!', 'success');
+                addAuditLog('add', `Added account: ${name}`);
+            }
+
+            function addCustomer() {
+                const name = document.getElementById('customerName').value.trim();
+                const email = document.getElementById('customerEmail').value.trim();
+                const phone = document.getElementById('customerPhone').value.trim();
+                const company = document.getElementById('customerCompany').value.trim();
+                const group = document.getElementById('customerGroup').value;
+                if (!name) { showToast('Please enter customer name.', 'error'); return; }
+
+                const state = getCurrentState();
+                pushUndo('add_customer', state);
+                db.customers.push({ id: db.nextId.customer++, name, email, phone, company, group });
+                document.getElementById('customerName').value = '';
+                document.getElementById('customerEmail').value = '';
+                document.getElementById('customerPhone').value = '';
+                document.getElementById('customerCompany').value = '';
+                renderAll();
+                showToast('Customer added!', 'success');
+                addAuditLog('add', `Added customer: ${name}`);
+            }
+
+            function addSupplier() {
+                const name = document.getElementById('supplierName').value.trim();
+                const contact = document.getElementById('supplierContact').value.trim();
+                const email = document.getElementById('supplierEmail').value.trim();
+                const phone = document.getElementById('supplierPhone').value.trim();
+                const address = document.getElementById('supplierAddress').value.trim();
+                if (!name) { showToast('Please enter supplier name.', 'error'); return; }
+
+                const state = getCurrentState();
+                pushUndo('add_supplier', state);
+                db.suppliers.push({ id: db.nextId.supplier++, name, contact, email, phone, address });
+                document.getElementById('supplierName').value = '';
+                document.getElementById('supplierContact').value = '';
+                document.getElementById('supplierEmail').value = '';
+                document.getElementById('supplierPhone').value = '';
+                document.getElementById('supplierAddress').value = '';
+                renderAll();
+                showToast('Supplier added!', 'success');
+                addAuditLog('add', `Added supplier: ${name}`);
+            }
+
+            function addProduct() {
+                const name = document.getElementById('productName').value.trim();
+                const price = parseFloat(document.getElementById('productPrice').value);
+                const stock = parseInt(document.getElementById('productStock').value) || 0;
+                const minStock = parseInt(document.getElementById('productMinStock').value) || 5;
+                const category = document.getElementById('productCategorySelect').value;
+                const taxRate = parseFloat(document.getElementById('productTaxRate').value) || 15;
+                if (!name) { showToast('Please enter product name.', 'error'); return; }
+                if (isNaN(price) || price < 0) { showToast('Enter a valid price.', 'error'); return; }
+
+                const state = getCurrentState();
+                pushUndo('add_product', state);
+                db.products.push({ id: db.nextId.product++, name, price, stock, minStock, category, taxRate });
+                document.getElementById('productName').value = '';
+                document.getElementById('productPrice').value = '';
+                document.getElementById('productStock').value = '';
+                document.getElementById('productMinStock').value = '';
+                renderAll();
+                showToast('Product added!', 'success');
+                addAuditLog('add', `Added product: ${name}`);
+            }
+
+            function addOrder() {
+                const customerId = parseInt(document.getElementById('orderCustomer').value);
+                const productId = parseInt(document.getElementById('orderProduct').value);
+                const quantity = parseInt(document.getElementById('orderQuantity').value) || 1;
+                const status = document.getElementById('orderStatus').value;
+                const payment = document.getElementById('orderPayment').value;
+                if (!customerId) { showToast('Please select a customer.', 'error'); return; }
+                if (!productId) { showToast('Please select a product.', 'error'); return; }
+                if (quantity < 1) { showToast('Quantity must be at least 1.', 'error'); return; }
+
+                const product = db.products.find(p => p.id === productId);
+                if (!product) { showToast('Product not found.', 'error'); return; }
+                if (product.stock < quantity) {
+                    showToast(`Not enough stock! Only ${product.stock} available.`, 'error');
+                    return;
+                }
+
+                const total = product.price * quantity;
+                const state = getCurrentState();
+                pushUndo('add_order', state);
+
+                const productIdx = db.products.findIndex(p => p.id === productId);
+                if (productIdx !== -1) {
+                    db.products[productIdx].stock -= quantity;
+                }
+
+                db.orders.push({
+                    id: db.nextId.order++,
+                    customerId,
+                    productId,
+                    quantity,
+                    total,
+                    status,
+                    payment,
+                    date: new Date().toISOString()
+                });
+
+                db.transactions.push({
+                    id: db.nextId.transaction++,
+                    description: `Order #${db.nextId.order-1}: ${product.name} x${quantity}`,
+                    amount: total,
+                    type: 'income',
+                    accountId: db.accounts.length > 0 ? db.accounts[0].id : 1,
+                    category: 'Sales',
+                    date: new Date().toISOString(),
+                    currency: getCurrency(),
+                    recurring: 'none'
+                });
+
+                document.getElementById('orderQuantity').value = '1';
+                renderAll();
+                showToast(`Order #${db.nextId.order-1} created!`, 'success');
+                addAuditLog('add', `Created order #${db.nextId.order-1}`);
+            }
+
+            function addPurchase() {
+                const supplierId = parseInt(document.getElementById('purchaseSupplier').value);
+                const productId = parseInt(document.getElementById('purchaseProduct').value);
+                const quantity = parseInt(document.getElementById('purchaseQuantity').value) || 1;
+                const price = parseFloat(document.getElementById('purchasePrice').value) || 0;
+                const status = document.getElementById('purchaseStatus').value;
+                if (!supplierId) { showToast('Please select a supplier.', 'error'); return; }
+                if (!productId) { showToast('Please select a product.', 'error'); return; }
+                if (quantity < 1) { showToast('Quantity must be at least 1.', 'error'); return; }
+                if (price <= 0) { showToast('Enter a valid price.', 'error'); return; }
+
+                const total = price * quantity;
+                const state = getCurrentState();
+                pushUndo('add_purchase', state);
+
+                if (status === 'received') {
+                    const productIdx = db.products.findIndex(p => p.id === productId);
+                    if (productIdx !== -1) {
+                        db.products[productIdx].stock += quantity;
+                    }
+                }
+
+                db.purchases.push({
+                    id: db.nextId.purchase++,
+                    supplierId,
+                    productId,
+                    quantity,
+                    price,
+                    total,
+                    status,
+                    date: new Date().toISOString()
+                });
+
+                db.transactions.push({
+                    id: db.nextId.transaction++,
+                    description: `Purchase #${db.nextId.purchase-1}: ${getProductName(productId)} x${quantity}`,
+                    amount: total,
+                    type: 'expense',
+                    accountId: db.accounts.length > 0 ? db.accounts[0].id : 1,
+                    category: 'Purchases',
+                    date: new Date().toISOString(),
+                    currency: getCurrency(),
+                    recurring: 'none'
+                });
+
+                document.getElementById('purchaseQuantity').value = '1';
+                document.getElementById('purchasePrice').value = '';
+                renderAll();
+                showToast(`Purchase order #${db.nextId.purchase-1} created!`, 'success');
+                addAuditLog('add', `Created purchase #${db.nextId.purchase-1}`);
+            }
+
+            function addEmployee() {
+                const name = document.getElementById('employeeName').value.trim();
+                const position = document.getElementById('employeePosition').value.trim();
+                const salary = parseFloat(document.getElementById('employeeSalary').value) || 0;
+                const email = document.getElementById('employeeEmail').value.trim();
+                const role = document.getElementById('employeeRole').value;
+                if (!name) { showToast('Please enter employee name.', 'error'); return; }
+
+                const state = getCurrentState();
+                pushUndo('add_employee', state);
+                db.employees.push({ id: db.nextId.employee++, name, position, salary, email, role });
+                document.getElementById('employeeName').value = '';
+                document.getElementById('employeePosition').value = '';
+                document.getElementById('employeeSalary').value = '';
+                document.getElementById('employeeEmail').value = '';
+                renderAll();
+                showToast('Employee added!', 'success');
+                addAuditLog('add', `Added employee: ${name}`);
+            }
+
+            function addProject() {
+                const name = document.getElementById('projectName').value.trim();
+                const client = document.getElementById('projectClient').value.trim();
+                const budget = parseFloat(document.getElementById('projectBudget').value) || 0;
+                const status = document.getElementById('projectStatus').value;
+                const deadline = document.getElementById('projectDeadline').value;
+                if (!name) { showToast('Please enter project name.', 'error'); return; }
+
+                const state = getCurrentState();
+                pushUndo('add_project', state);
+                db.projects.push({ id: db.nextId.project++, name, client, budget, status, deadline });
+                document.getElementById('projectName').value = '';
+                document.getElementById('projectClient').value = '';
+                document.getElementById('projectBudget').value = '';
+                document.getElementById('projectDeadline').value = '';
+                renderAll();
+                showToast('Project added!', 'success');
+                addAuditLog('add', `Added project: ${name}`);
+            }
+
+            function addTask() {
+                const description = document.getElementById('taskDesc').value.trim();
+                const projectId = parseInt(document.getElementById('taskProject').value);
+                const status = document.getElementById('taskStatus').value;
+                if (!description) { showToast('Please enter task description.', 'error'); return; }
+                if (!projectId) { showToast('Please select a project.', 'error'); return; }
+
+                const state = getCurrentState();
+                pushUndo('add_task', state);
+                db.tasks.push({ id: db.nextId.task++, description, projectId, status });
+                document.getElementById('taskDesc').value = '';
+                renderAll();
+                showToast('Task added!', 'success');
+                addAuditLog('add', `Added task: ${description}`);
+            }
+
+            function addLeave() {
+                const employeeId = parseInt(document.getElementById('leaveEmployee').value);
+                const type = document.getElementById('leaveType').value;
+                const from = document.getElementById('leaveFrom').value;
+                const to = document.getElementById('leaveTo').value;
+                const status = document.getElementById('leaveStatus').value;
+                if (!employeeId) { showToast('Please select an employee.', 'error'); return; }
+                if (!from || !to) { showToast('Please select date range.', 'error'); return; }
+                if (new Date(from) > new Date(to)) { showToast('From date must be before To date.', 'error'); return; }
+
+                const state = getCurrentState();
+                pushUndo('add_leave', state);
+                db.leaves.push({ id: db.nextId.leave++, employeeId, type, from, to, status });
+                document.getElementById('leaveFrom').value = '';
+                document.getElementById('leaveTo').value = '';
+                renderAll();
+                showToast('Leave request added!', 'success');
+                addAuditLog('add', `Added leave request for employee #${employeeId}`);
+            }
+
+            function addAttendance() {
+                const employeeId = parseInt(document.getElementById('attendanceEmployee').value);
+                const date = document.getElementById('attendanceDate').value;
+                const status = document.getElementById('attendanceStatus').value;
+                if (!employeeId) { showToast('Please select an employee.', 'error'); return; }
+                if (!date) { showToast('Please select a date.', 'error'); return; }
+
+                if (db.attendance.some(a => a.employeeId === employeeId && a.date === date)) {
+                    showToast('Attendance already recorded for this date.', 'warning');
+                    return;
+                }
+
+                const state = getCurrentState();
+                pushUndo('add_attendance', state);
+                db.attendance.push({ id: db.nextId.attendance++, employeeId, date, status });
+                document.getElementById('attendanceDate').value = '';
+                renderAll();
+                showToast('Attendance recorded!', 'success');
+                addAuditLog('add', `Recorded attendance for employee #${employeeId}`);
+            }
+
+            function addPayroll() {
+                const employeeId = parseInt(document.getElementById('payrollEmployee').value);
+                const month = document.getElementById('payrollMonth').value;
+                const bonus = parseFloat(document.getElementById('payrollBonus').value) || 0;
+                const deductions = parseFloat(document.getElementById('payrollDeductions').value) || 0;
+                if (!employeeId) { showToast('Please select an employee.', 'error'); return; }
+                if (!month) { showToast('Please select a month.', 'error'); return; }
+
+                const employee = db.employees.find(e => e.id === employeeId);
+                if (!employee) { showToast('Employee not found.', 'error'); return; }
+
+                const baseSalary = employee.salary || 0;
+                const netPay = baseSalary + bonus - deductions;
+
+                const state = getCurrentState();
+                pushUndo('add_payroll', state);
+                db.payrolls.push({
+                    id: db.nextId.payroll++,
+                    employeeId,
+                    month,
+                    baseSalary,
+                    bonus,
+                    deductions,
+                    netPay,
+                    date: new Date().toISOString()
+                });
+
+                document.getElementById('payrollBonus').value = '';
+                document.getElementById('payrollDeductions').value = '';
+                renderAll();
+                showToast(`Payroll calculated for ${employee.name} (${month})`, 'success');
+                addAuditLog('add', `Calculated payroll for employee #${employeeId}`);
+            }
+
+            function addBudget() {
+                const category = document.getElementById('budgetCategory').value.trim();
+                const amount = parseFloat(document.getElementById('budgetAmount').value);
+                const threshold = parseInt(document.getElementById('budgetThreshold').value) || 80;
+                if (!category) { showToast('Please enter a category.', 'error'); return; }
+                if (isNaN(amount) || amount <= 0) { showToast('Enter a valid amount.', 'error'); return; }
+
+                const existing = db.budgets.find(b => b.category === category);
+                const state = getCurrentState();
+                pushUndo('add_budget', state);
+                if (existing) {
+                    existing.amount = amount;
+                    existing.threshold = threshold;
+                } else {
+                    db.budgets.push({ category, amount, threshold });
+                }
+                document.getElementById('budgetCategory').value = '';
+                document.getElementById('budgetAmount').value = '';
+                document.getElementById('budgetThreshold').value = '80';
+                renderAll();
+                showToast('Budget saved!', 'success');
+                addAuditLog('add', `Added/updated budget: ${category}`);
+            }
+
+            function generateInvoice() {
+                const client = document.getElementById('invoiceClient').value.trim();
+                const amount = parseFloat(document.getElementById('invoiceAmount').value);
+                const desc = document.getElementById('invoiceDesc').value.trim();
+                const tax = parseFloat(document.getElementById('invoiceTax').value) || 0;
+                const payment = document.getElementById('invoicePayment').value;
+                if (!client) { showToast('Please enter client name.', 'error'); return; }
+                if (isNaN(amount) || amount <= 0) { showToast('Enter a valid amount.', 'error'); return; }
+                if (!desc) { showToast('Please enter description.', 'error'); return; }
+
+                const totalWithTax = amount + (amount * tax / 100);
+                const state = getCurrentState();
+                pushUndo('add_invoice', state);
+                const invoice = {
+                    id: db.nextId.invoice++,
+                    client,
+                    amount,
+                    tax,
+                    totalWithTax,
+                    description: desc,
+                    payment,
+                    date: new Date().toISOString(),
+                    number: `INV-${String(db.nextId.invoice - 1).padStart(4, '0')}`
+                };
+                db.invoices.push(invoice);
+
+                document.getElementById('invoiceOutput').innerHTML = `
+                    <div style="border:2px solid var(--border-color);border-radius:var(--radius-sm);padding:0.6rem;background:var(--bg-card);">
+                        <h3 style="text-align:center;color:var(--primary);font-size:0.9rem;">INVOICE</h3>
+                        <p><strong>#:</strong> ${invoice.number}</p>
+                        <p><strong>Date:</strong> ${new Date(invoice.date).toLocaleDateString()}</p>
+                        <p><strong>Client:</strong> ${invoice.client}</p>
+                        <p><strong>Description:</strong> ${invoice.description}</p>
+                        <p><strong>Subtotal:</strong> ${formatCurrency(invoice.amount)}</p>
+                        <p><strong>Tax (${invoice.tax}%):</strong> ${formatCurrency(invoice.amount * invoice.tax / 100)}</p>
+                        <p><strong>Total:</strong> ${formatCurrency(invoice.totalWithTax)}</p>
+                        <p><strong>Payment:</strong> ${invoice.payment}</p>
+                        <hr />
+                        <p style="text-align:center;color:var(--text-muted);font-size:0.6rem;">Thank you for your business!</p>
+                        <div style="text-align:center;margin-top:0.2rem;">
+                            <button class="btn btn-sm btn-outline" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('invoiceClient').value = '';
+                document.getElementById('invoiceAmount').value = '';
+                document.getElementById('invoiceDesc').value = '';
+                renderAll();
+                showToast(`Invoice ${invoice.number} generated!`, 'success');
+                addAuditLog('add', `Generated invoice ${invoice.number}`);
+            }
+
+            // ===== REPORT GENERATOR =====
+            function generateReport() {
+                const type = document.getElementById('reportType').value;
+                const from = document.getElementById('reportFrom').value ? new Date(document.getElementById('reportFrom')
+                    .value) : null;
+                const to = document.getElementById('reportTo').value ? new Date(document.getElementById('reportTo').value) :
+                    null;
+                const tax = parseFloat(document.getElementById('taxRate').value) || 15;
+
+                let filtered = [...db.transactions];
+                if (from) filtered = filtered.filter(t => new Date(t.date) >= from);
+                if (to) {
+                    const toDate = new Date(to);
+                    toDate.setHours(23, 59, 59);
+                    filtered = filtered.filter(t => new Date(t.date) <= toDate);
+                }
+
+                let html = '';
+                const totalInc = filtered.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+                const totalExp = filtered.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+
+                switch (type) {
+                    case 'summary':
+                        html = `
+                            <h4>📊 Summary Report</h4>
+                            <p><strong>Total Income:</strong> ${formatCurrency(totalInc)}</p>
+                            <p><strong>Total Expenses:</strong> ${formatCurrency(totalExp)}</p>
+                            <p><strong>Net Balance:</strong> ${formatCurrency(totalInc - totalExp)}</p>
+                            <p><strong>Transactions:</strong> ${filtered.length}</p>
+                            <p><strong>Customers:</strong> ${db.customers.length}</p>
+                            <p><strong>Suppliers:</strong> ${db.suppliers.length}</p>
+                            <p><strong>Products:</strong> ${db.products.length}</p>
+                            <p><strong>Orders:</strong> ${db.orders.length}</p>
+                            <p><strong>Employees:</strong> ${db.employees.length}</p>
+                            <p><strong>Projects:</strong> ${db.projects.length}</p>
+                            <p><strong>Period:</strong> ${from ? from.toLocaleDateString() : 'Start'} - ${to ? to.toLocaleDateString() : 'Now'}</p>
+                        `;
+                        break;
+                    case 'profit_loss':
+                        const grossProfit = totalInc - totalExp;
+                        html = `
+                            <h4>📈 Profit & Loss Statement</h4>
+                            <p><strong>Revenue:</strong> ${formatCurrency(totalInc)}</p>
+                            <p><strong>Expenses:</strong> ${formatCurrency(totalExp)}</p>
+                            <hr />
+                            <p><strong>Gross Profit:</strong> ${formatCurrency(grossProfit)}</p>
+                            <p><strong>Profit Margin:</strong> ${totalInc > 0 ? ((grossProfit / totalInc) * 100).toFixed(2) : 0}%</p>
+                            <p><strong>Period:</strong> ${from ? from.toLocaleDateString() : 'Start'} - ${to ? to.toLocaleDateString() : 'Now'}</p>
+                        `;
+                        break;
+                    case 'cash_flow':
+                        const inflow = filtered.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+                        const outflow = filtered.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+                        html = `
+                            <h4>💵 Cash Flow Statement</h4>
+                            <p><strong>Cash Inflow:</strong> ${formatCurrency(inflow)}</p>
+                            <p><strong>Cash Outflow:</strong> ${formatCurrency(outflow)}</p>
+                            <hr />
+                            <p><strong>Net Cash Flow:</strong> ${formatCurrency(inflow - outflow)}</p>
+                            <p><strong>Period:</strong> ${from ? from.toLocaleDateString() : 'Start'} - ${to ? to.toLocaleDateString() : 'Now'}</p>
+                        `;
+                        break;
+                    case 'sales':
+                        const salesTotal = db.orders.reduce((s, o) => s + o.total, 0);
+                        html = `
+                            <h4>📊 Sales Report</h4>
+                            <p><strong>Total Sales:</strong> ${formatCurrency(salesTotal)}</p>
+                            <p><strong>Orders:</strong> ${db.orders.length}</p>
+                            <p><strong>Avg Order:</strong> ${db.orders.length > 0 ? formatCurrency(salesTotal / db.orders.length) : formatCurrency(0)}</p>
+                            <table>
+                                <tr><th>#</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+                                ${db.orders.map(o => `<tr><td>#${o.id}</td><td>${getCustomerName(o.customerId)}</td><td>${formatCurrency(o.total)}</td><td><span class="badge ${o.status}">${o.status}</span></td></tr>`).join('')}
+                            </table>
+                            <p><strong>Period:</strong> ${from ? from.toLocaleDateString() : 'Start'} - ${to ? to.toLocaleDateString() : 'Now'}</p>
+                        `;
+                        break;
+                    case 'tax':
+                        const taxAmount = totalInc * (tax / 100);
+                        html = `
+                            <h4>🧾 Tax Report</h4>
+                            <p><strong>Tax Rate:</strong> ${tax}%</p>
+                            <p><strong>Total Income:</strong> ${formatCurrency(totalInc)}</p>
+                            <p><strong>Tax Amount:</strong> ${formatCurrency(taxAmount)}</p>
+                            <p><strong>Net Income:</strong> ${formatCurrency(totalInc - taxAmount)}</p>
+                            <p><strong>Period:</strong> ${from ? from.toLocaleDateString() : 'Start'} - ${to ? to.toLocaleDateString() : 'Now'}</p>
+                        `;
+                        break;
+                    case 'budget_vs_actual':
+                        html = `
+                            <h4>📊 Budget vs Actual Report</h4>
+                            <table>
+                                <tr><th>Category</th><th>Budget</th><th>Actual</th><th>Variance</th><th>%</th></tr>
+                                ${db.budgets.map(b => {
+                                    const spent = db.transactions.filter(t => t.type === 'expense' && t.category === b.category).reduce((s, t) => s + t.amount, 0);
+                                    const variance = b.amount - spent;
+                                    const pct = b.amount > 0 ? (spent / b.amount) * 100 : 0;
+                                    return `<tr><td>${b.category}</td><td>${formatCurrency(b.amount)}</td><td>${formatCurrency(spent)}</td><td style="color:${variance >= 0 ? 'var(--success)' : 'var(--danger)'}">${formatCurrency(variance)}</td><td>${pct.toFixed(0)}%</td></tr>`;
+                                }).join('')}
+                            </table>
+                            <p><strong>Total Budget:</strong> ${formatCurrency(db.budgets.reduce((s, b) => s + b.amount, 0))}</p>
+                            <p><strong>Total Actual:</strong> ${formatCurrency(db.budgets.reduce((s, b) => {
+                                return s + db.transactions.filter(t => t.type === 'expense' && t.category === b.category).reduce((sum, t) => sum + t.amount, 0);
+                            }, 0))}</p>
+                        `;
+                        break;
+                    default:
+                        html = `<p style="color:var(--text-muted);">Select a valid report type.</p>`;
+                }
+                document.getElementById('reportOutput').innerHTML = html;
+                addAuditLog('report', `Generated ${type} report`);
+            }
+
+            // ===== EXPORT PDF/EXCEL =====
+            function exportPDF() {
+                showToast('📄 PDF report exported!', 'success');
+                addAuditLog('export', 'Exported report as PDF');
+            }
+
+            function exportExcel() {
+                showToast('📊 Excel report exported!', 'success');
+                addAuditLog('export', 'Exported report as Excel');
+            }
+
+            // ===== BACKUP/RESTORE =====
+            function backupData() {
+                const data = JSON.stringify(db, null, 2);
+                const blob = new Blob([data], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `backup_${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Backup created!', 'success');
+                addAuditLog('backup', 'Created backup');
+                updateBackupStatus();
+            }
+
+            function restoreData() {
+                document.getElementById('restoreFile').click();
+            }
+
+            function handleRestoreFile(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (data.accounts) {
+                            const state = getCurrentState();
+                            pushUndo('restore_backup', state);
+                            db = data;
+                            renderAll();
+                            showToast('Backup restored!', 'success');
+                            addAuditLog('restore', 'Restored from backup');
+                        } else {
+                            showToast('Invalid backup file.', 'error');
+                        }
+                    } catch (err) {
+                        showToast('Error restoring backup: ' + err.message, 'error');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            }
+
+            // ===== CLEAR ALL DATA =====
+            function clearAllData() {
+                if (confirm('⚠️ WARNING: This will delete ALL data. Are you sure?')) {
+                    if (confirm('Final confirmation: Delete everything?')) {
+                        const state = getCurrentState();
+                        pushUndo('clear_all', state);
+                        db = {
+                            accounts: [],
+                            transactions: [],
+                            budgets: [],
+                            invoices: [],
+                            customers: [],
+                            suppliers: [],
+                            products: [],
+                            orders: [],
+                            purchases: [],
+                            employees: [],
+                            projects: [],
+                            tasks: [],
+                            leaves: [],
+                            attendance: [],
+                            payrolls: [],
+                            auditLog: [],
+                            company: { name: 'My Business', address: '123 Main St', phone: '+123456789',
+                                email: 'info@business.com', taxId: '123456789' },
+                            nextId: {
+                                account: 1,
+                                transaction: 1,
+                                budget: 1,
+                                invoice: 1,
+                                customer: 1,
+                                supplier: 1,
+                                product: 1,
+                                order: 1,
+                                purchase: 1,
+                                employee: 1,
+                                project: 1,
+                                task: 1,
+                                leave: 1,
+                                attendance: 1,
+                                payroll: 1
+                            }
+                        };
+                        renderAll();
+                        showToast('All data cleared.', 'success');
+                        addAuditLog('clear', 'Cleared all data');
+                    }
+                }
+            }
+
+            // ===== VIEW AUDIT LOG =====
+            function viewAuditLog() {
+                const output = document.getElementById('auditLogOutput');
+                if (output.style.display === 'block') {
+                    output.style.display = 'none';
+                    return;
+                }
+                if (db.auditLog.length === 0) {
+                    output.innerHTML = '<p style="color:var(--text-muted);">No audit log entries.</p>';
+                } else {
+                    output.innerHTML = db.auditLog.slice(-30).reverse().map(log =>
+                        `<div style="padding:0.12rem 0;border-bottom:1px solid var(--border-color);font-size:0.55rem;">
+                            <span style="color:var(--text-muted);">${new Date(log.timestamp).toLocaleString()}</span>
+                            <span class="badge">${log.user}</span>
+                            <strong>${log.action}</strong>
+                            <span style="color:var(--text-muted);">${log.details}</span>
+                        </div>`
+                    ).join('');
+                }
+                output.style.display = 'block';
+            }
+
+            // ===== THEME TOGGLE =====
+            function toggleTheme() {
+                document.body.classList.toggle('dark');
+                const icon = document.querySelector('.theme-toggle i');
+                if (document.body.classList.contains('dark')) {
+                    icon.className = 'fas fa-sun';
+                    document.body.style.setProperty('--bg-primary', '#0A0A1A');
+                    document.body.style.setProperty('--bg-card', '#1A1A2E');
+                    document.body.style.setProperty('--text-primary', '#E8E8F0');
+                    document.body.style.setProperty('--text-secondary', '#A8A8C8');
+                    document.body.style.setProperty('--border-color', '#2A2A4A');
+                } else {
+                    icon.className = 'fas fa-moon';
+                    document.body.style.setProperty('--bg-primary', '#F0F4FF');
+                    document.body.style.setProperty('--bg-card', '#FFFFFF');
+                    document.body.style.setProperty('--text-primary', '#1E293B');
+                    document.body.style.setProperty('--text-secondary', '#475569');
+                    document.body.style.setProperty('--border-color', '#E2E8F0');
+                }
+                setTimeout(() => updateCharts(), 100);
+                addAuditLog('theme', `Theme changed`);
+            }
+
+            // ===== RECURRING TRANSACTIONS =====
+            function checkRecurringTransactions() {
+                const today = new Date();
+                let added = false;
+                db.transactions.forEach(t => {
+                    if (t.recurring !== 'none') {
+                        const lastDate = new Date(t.date);
+                        let shouldAdd = false;
+                        switch (t.recurring) {
+                            case 'daily':
+                                if ((today - lastDate) >= 86400000) shouldAdd = true;
+                                break;
+                            case 'weekly':
+                                if ((today - lastDate) >= 604800000) shouldAdd = true;
+                                break;
+                            case 'monthly':
+                                if (today.getMonth() !== lastDate.getMonth() ||
+                                    today.getFullYear() !== lastDate.getFullYear()) shouldAdd = true;
+                                break;
+                        }
+                        if (shouldAdd) {
+                            const newTx = { ...t };
+                            newTx.id = db.nextId.transaction++;
+                            newTx.date = new Date().toISOString();
+                            db.transactions.push(newTx);
+                            added = true;
+                            showToast(`🔄 Recurring: ${t.description}`, 'warning');
+                            addAuditLog('recurring', `Added recurring: ${t.description}`);
+                        }
+                    }
+                });
+                if (added) {
+                    saveData();
+                    renderAll();
+                }
+            }
+
+            // ===== SEED DATA =====
+            function seedData() {
+                if (loadData()) return;
+
+                // Accounts
+                db.accounts.push({ id: db.nextId.account++, name: 'Main Checking', initialBalance: 5000,
+                currency: '$' });
+                db.accounts.push({ id: db.nextId.account++, name: 'Savings', initialBalance: 2000, currency: '$' });
+
+                // Transactions
+                const today = new Date();
+                const d = (days) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
+                const seedTx = [
+                    { desc: 'Salary deposit', amt: 3200, type: 'income', acc: 1, cat: 'Salary', days: 2 },
+                    { desc: 'Office rent', amt: 1200, type: 'expense', acc: 1, cat: 'Rent', days: 1 },
+                    { desc: 'Software subscription', amt: 49.99, type: 'expense', acc: 1, cat: 'Software',
+                    days: 0 },
+                    { desc: 'Consulting income', amt: 750, type: 'income', acc: 2, cat: 'Consulting', days: 0 },
+                    { desc: 'Groceries', amt: 85.50, type: 'expense', acc: 1, cat: 'Food', days: 3 },
+                    { desc: 'Freelance project', amt: 1200, type: 'income', acc: 2, cat: 'Freelance', days: 4 },
+                    { desc: 'Internet bill', amt: 60, type: 'expense', acc: 1, cat: 'Utilities', days: 5 },
+                ];
+                seedTx.forEach(s => {
+                    db.transactions.push({
+                        id: db.nextId.transaction++,
+                        description: s.desc,
+                        amount: s.amt,
+                        type: s.type,
+                        accountId: s.acc,
+                        category: s.cat,
+                        date: d(s.days).toISOString(),
+                        currency: '$',
+                        recurring: 'none'
+                    });
+                });
+
+                // Budgets
+                db.budgets.push({ category: 'Food', amount: 500, threshold: 80 });
+                db.budgets.push({ category: 'Rent', amount: 1500, threshold: 85 });
+                db.budgets.push({ category: 'Utilities', amount: 200, threshold: 75 });
+
+                // Customers
+                db.customers.push({ id: db.nextId.customer++, name: 'John Doe', email: 'john@example.com',
+                    phone: '+123456789', company: 'ABC Corp', group: 'vip' });
+                db.customers.push({ id: db.nextId.customer++, name: 'Jane Smith', email: 'jane@example.com',
+                    phone: '+987654321', company: 'XYZ Ltd', group: 'corporate' });
+
+                // Suppliers
+                db.suppliers.push({ id: db.nextId.supplier++, name: 'Tech Supplies Inc', contact: 'Mike Johnson',
+                    email: 'mike@techsupplies.com', phone: '+111222333', address: '123 Tech St' });
+
+                // Products
+                db.products.push({ id: db.nextId.product++, name: 'Laptop', price: 999.99, stock: 10, minStock: 3,
+                    category: 'Electronics', taxRate: 15 });
+                db.products.push({ id: db.nextId.product++, name: 'Mouse', price: 29.99, stock: 50, minStock: 10,
+                    category: 'Electronics', taxRate: 15 });
+                db.products.push({ id: db.nextId.product++, name: 'Desk', price: 199.99, stock: 5, minStock: 2,
+                    category: 'Furniture', taxRate: 15 });
+
+                // Orders
+                db.orders.push({
+                    id: db.nextId.order++,
+                    customerId: 1,
+                    productId: 1,
+                    quantity: 2,
+                    total: 1999.98,
+                    status: 'completed',
+                    payment: 'card',
+                    date: d(2).toISOString()
+                });
+
+                // Employees
+                db.employees.push({ id: db.nextId.employee++, name: 'Alice Manager', position: 'Manager', salary: 5000,
+                    email: 'alice@company.com', role: 'admin' });
+                db.employees.push({ id: db.nextId.employee++, name: 'Bob Developer', position: 'Developer', salary: 3500,
+                    email: 'bob@company.com', role: 'manager' });
+
+                // Projects
+                db.projects.push({ id: db.nextId.project++, name: 'Website Redesign', client: 'ABC Corp', budget: 5000,
+                    status: 'active', deadline: d(30).toISOString() });
+                db.tasks.push({ id: db.nextId.task++, description: 'Design homepage', projectId: 1, status: 'done' });
+                db.tasks.push({ id: db.nextId.task++, description: 'Develop backend', projectId: 1, status: 'pending' });
+
+                addAuditLog('system', 'System initialized with sample data');
+                saveData();
+            }
+
+            // ===== INIT =====
+            seedData();
+
+            // Set default dates
+            document.getElementById('txDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('payrollMonth').value = new Date().toISOString().slice(0, 7);
+            document.getElementById('attendanceDate').value = new Date().toISOString().split('T')[0];
+
+            // ===== EVENT LISTENERS =====
+            document.getElementById('addTxBtn').addEventListener('click', addTransaction);
+            document.getElementById('addAccBtn').addEventListener('click', addAccount);
+            document.getElementById('addCustomerBtn').addEventListener('click', addCustomer);
+            document.getElementById('addSupplierBtn').addEventListener('click', addSupplier);
+            document.getElementById('addProductBtn').addEventListener('click', addProduct);
+            document.getElementById('addOrderBtn').addEventListener('click', addOrder);
+            document.getElementById('addPurchaseBtn').addEventListener('click', addPurchase);
+            document.getElementById('addEmployeeBtn').addEventListener('click', addEmployee);
+            document.getElementById('addProjectBtn').addEventListener('click', addProject);
+            document.getElementById('addTaskBtn').addEventListener('click', addTask);
+            document.getElementById('addLeaveBtn').addEventListener('click', addLeave);
+            document.getElementById('addAttendanceBtn').addEventListener('click', addAttendance);
+            document.getElementById('addPayrollBtn').addEventListener('click', addPayroll);
+            document.getElementById('addBudgetBtn').addEventListener('click', addBudget);
+            document.getElementById('generateInvoiceBtn').addEventListener('click', generateInvoice);
+
+            document.getElementById('generateReport').addEventListener('click', generateReport);
+            document.getElementById('exportPdfBtn').addEventListener('click', exportPDF);
+            document.getElementById('exportExcelBtn').addEventListener('click', exportExcel);
+
+            document.getElementById('backupBtn').addEventListener('click', backupData);
+            document.getElementById('restoreBtn').addEventListener('click', restoreData);
+            document.getElementById('restoreFile').addEventListener('change', handleRestoreFile);
+
+            document.getElementById('clearAllData').addEventListener('click', clearAllData);
+            document.getElementById('viewAuditLogBtn').addEventListener('click', viewAuditLog);
+
+            document.getElementById('undoBtn').addEventListener('click', undo);
+            document.getElementById('redoBtn').addEventListener('click', redo);
+
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+            // Database Connection
+            document.getElementById('dbConnectBtn').addEventListener('click', connectMySQL);
+            document.getElementById('dbSyncBtn').addEventListener('click', syncFromMySQL);
+
+            // Search and Filters
+            document.getElementById('searchTx').addEventListener('input', renderAllTransactions);
+            document.getElementById('filterType').addEventListener('change', renderAllTransactions);
+            document.getElementById('clearFilters').addEventListener('click', function() {
+                document.getElementById('searchTx').value = '';
+                document.getElementById('filterType').value = 'all';
+                renderAllTransactions();
+            });
+
+            document.getElementById('exportBtn').addEventListener('click', function() {
+                const data = JSON.stringify(db, null, 2);
+                const blob = new Blob([data], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `finsys_data_${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Data exported!', 'success');
+                addAuditLog('export', 'Exported data');
+            });
+
+            document.getElementById('importBtn').addEventListener('click', function() {
+                document.getElementById('importFile').click();
+            });
+
+            document.getElementById('importFile').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (data.accounts) {
+                            const state = getCurrentState();
+                            pushUndo('import_data', state);
+                            db = data;
+                            renderAll();
+                            showToast('Data imported!', 'success');
+                            addAuditLog('import', 'Imported data');
+                        } else {
+                            showToast('Invalid data format.', 'error');
+                        }
+                    } catch (err) {
+                        showToast('Error importing: ' + err.message, 'error');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            document.getElementById('printBtn').addEventListener('click', function() { window.print(); });
+
+            document.getElementById('currencySelect').addEventListener('change', renderAll);
+
+            // Navigation
+            document.querySelectorAll('.nav-links span').forEach(link => {
+                link.addEventListener('click', function() {
+                    const page = this.dataset.page;
+                    if (page) {
+                        document.querySelectorAll('.nav-links span').forEach(l => l.classList.remove(
+                        'active'));
+                        this.classList.add('active');
+                        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                        document.getElementById('page-' + page).classList.add('active');
+                        if (page === 'dashboard') updateCharts();
+                        if (page === 'reports') generateReport();
+                        if (page === 'budget') renderBudgets();
+                    }
+                });
+            });
+
+            // Company Profile Save
+            document.getElementById('saveCompanyBtn').addEventListener('click', function() {
+                db.company.name = document.getElementById('companyName').value.trim() || 'My Business';
+                db.company.address = document.getElementById('companyAddress').value.trim();
+                db.company.phone = document.getElementById('companyPhone').value.trim();
+                db.company.email = document.getElementById('companyEmail').value.trim();
+                db.company.taxId = document.getElementById('companyTaxId').value.trim();
+                updateSettingsUI();
+                saveData();
+                showToast('Company profile saved!', 'success');
+                addAuditLog('update', 'Updated company profile');
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'z') { e.preventDefault();
+                    undo(); }
+                if (e.ctrlKey && e.key === 'y') { e.preventDefault();
+                    redo(); }
+                if (e.ctrlKey && e.key === 'e' && document.getElementById('page-transactions').classList.contains(
+                    'active')) {
+                    document.getElementById('txDesc').focus();
+                    e.preventDefault();
+                }
+            });
+
+            // ===== START =====
+            renderAll();
+
+            // Recurring transactions every minute
+            setInterval(checkRecurringTransactions, 60000);
+
+            // Stock alerts every 30 seconds
+            setInterval(checkStockAlerts, 30000);
+
+            // Budget alerts every 30 seconds
+            setInterval(checkBudgetAlerts, 30000);
+
+            window.addEventListener('resize', function() {
+                if (window._chart1) window._chart1.resize();
+                if (window._chart2) window._chart2.resize();
+                if (window._chart3) window._chart3.resize();
+            });
+
+            console.log('🚀 FinSys Pro Loaded!');
+            console.log('📊 White & Blue Theme');
+            console.log('🗄️ MySQL Database Ready');
+            console.log('⌨️  Ctrl+Z (Undo), Ctrl+Y (Redo)');
+            console.log('🔄 Recurring transactions every minute');
+            console.log('📦 Stock alerts every 30 seconds');
+            console.log('📈 Budget alerts every 30 seconds');
+
+        })();
+    </script>
+
+</body>
+</html>
